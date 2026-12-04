@@ -13,15 +13,17 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data" / "raw"
 OUTPUT_FILE = DATA_DIR / "llm_test_extractions.jsonl"
 
-# Load API credentials
-load_dotenv(PROJECT_ROOT / ".env")
+# Initialize the API client when extraction is requested
+def get_client():
 
-api_key = os.getenv("GEMINI_API_KEY")
+    load_dotenv(PROJECT_ROOT / ".env")
 
-if not api_key:
-    raise ValueError("GEMINI_API_KEY is missing.")
+    api_key = os.getenv("GEMINI_API_KEY")
 
-client = genai.Client(api_key=api_key)
+    if not api_key:
+        raise ValueError("GEMINI_API_KEY is missing.")
+
+    return genai.Client(api_key=api_key)
 
 MODEL_NAME = "gemini-3.5-flash-lite"
 
@@ -143,6 +145,8 @@ test_reports = [
 # Extract one accident mention with retry handling
 def extract_accident(article_text):
 
+    client = get_client()
+
     max_attempts = 3
 
     for attempt in range(max_attempts):
@@ -194,57 +198,59 @@ def extract_accident(article_text):
                 raise
 
 
+def main():
+    # Process test reports
+    results = []
 
-# Process test reports
-results = []
+    print("AccidentLens BD - LLM Information Extraction")
+    print("-" * 50)
+    print(f"Model: {MODEL_NAME}")
+    print(f"Test reports: {len(test_reports)}")
 
-print("AccidentLens BD - LLM Information Extraction")
-print("-" * 50)
-print(f"Model: {MODEL_NAME}")
-print(f"Test reports: {len(test_reports)}")
+    for report in test_reports:
 
-for report in test_reports:
+        try:
+            extracted = extract_accident(
+                report["article_text"]
+            )
 
-    try:
-        extracted = extract_accident(
-            report["article_text"]
-        )
+            result = {
+                "report_id": report["report_id"],
+                "language": report["language"],
+                "data_origin": "synthetic",
+                **extracted,
+                "annotation_status": "pending"
+            }
 
-        result = {
-            "report_id": report["report_id"],
-            "language": report["language"],
-            "data_origin": "synthetic",
-            **extracted,
-            "annotation_status": "pending"
-        }
+            results.append(result)
 
-        results.append(result)
+            print("\nExtraction successful:")
+            print(json.dumps(
+                result,
+                ensure_ascii=False,
+                indent=2
+            ))
 
-        print("\nExtraction successful:")
-        print(json.dumps(
-            result,
-            ensure_ascii=False,
-            indent=2
-        ))
-
-    except Exception as error:
-        print(
-            f'\nExtraction failed: '
-            f'{report["report_id"]}'
-        )
-        print(f"Error type: {type(error).__name__}")
-        print(f"Error code: {getattr(error, 'code', 'N/A')}")
+        except Exception as error:
+            print(
+                f'\nExtraction failed: '
+                f'{report["report_id"]}'
+            )
+            print(f"Error type: {type(error).__name__}")
+            print(f"Error code: {getattr(error, 'code', 'N/A')}")
 
 
-# Save synthetic extraction results
-with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
-    for result in results:
-        file.write(
-            json.dumps(result, ensure_ascii=False) + "\n"
-        )
+    # Save synthetic extraction results
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+        for result in results:
+            file.write(
+                json.dumps(result, ensure_ascii=False) + "\n"
+            )
 
-print("\nExtraction summary")
-print("-" * 50)
-print(f"Successful: {len(results)}")
-print(f"Failed: {len(test_reports) - len(results)}")
-print(f"Output saved to: {OUTPUT_FILE}")
+    print("\nExtraction summary")
+    print("-" * 50)
+    print(f"Successful: {len(results)}")
+    print(f"Failed: {len(test_reports) - len(results)}")
+    print(f"Output saved to: {OUTPUT_FILE}")
+if __name__ == "__main__":
+    main()
