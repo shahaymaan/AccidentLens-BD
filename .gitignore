@@ -1,0 +1,42 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code local settings
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Application logs
+logs/
+*.log
+
+# Private and raw data
+data/raw/
+data/private/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# MLflow local experiment files
+mlruns/
+mlartifacts/
+
+# Testing cache
+.pytest_cache/
+
+# Operating system files
+Thumbs.db
+.DS_Store
