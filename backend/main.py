@@ -1,4 +1,5 @@
 import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 
@@ -11,13 +12,21 @@ from backend.schemas import (
     ExtractionResponse,
     ComparisonRequest,
     ComparisonResponse,
-    DiscoveryResponse
+    DiscoveryResponse,
+    RegistrationRequest,
+    RegistrationResponse
 )
 
 
 from backend.model_service import predict_linkage
 from backend.feature_service import generate_linkage_features
 from backend.discovery_service import discover_accident_reports
+from backend.database import initialize_database
+
+from backend.registration_service import (
+    register_accident,
+    DuplicateReportError
+)
 
 from scripts.extract_llm import (
     extract_accident,
@@ -27,7 +36,15 @@ from scripts.extract_llm import (
 
 logger = logging.getLogger(__name__)
 
+# Initialize the database during application startup
+@asynccontextmanager
+async def lifespan(app: FastAPI):
 
+    initialize_database()
+
+    logger.info("Database initialization completed")
+
+    yield
 # Initialize the FastAPI application
 app = FastAPI(
     title="AccidentLens BD API",
@@ -35,7 +52,8 @@ app = FastAPI(
         "Explainable AI-powered transportation accident "
         "data generation and collaborative HFACS assessment."
     ),
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 
@@ -214,4 +232,50 @@ def search_accident_reports():
         raise HTTPException(
             status_code=500,
             detail="Accident news discovery failed."
+        )
+
+# Register a source report and accident mention
+@app.post(
+    "/reports/register",
+    tags=["Accident Database"],
+    response_model=RegistrationResponse,
+    status_code=201
+)
+def register_report(request: RegistrationRequest):
+
+    try:
+
+        result = register_accident(request)
+
+        logger.info(
+            "Report registered: %s, mention: %s",
+            result.report_id,
+            result.mention_id
+        )
+
+        return result
+
+    except DuplicateReportError as error:
+
+        raise HTTPException(
+            status_code=409,
+            detail=str(error)
+        ) from error
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        ) from error
+
+    except Exception:
+
+        logger.exception(
+            "Accident report registration failed"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Accident report registration failed."
         )
