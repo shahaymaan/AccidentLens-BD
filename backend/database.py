@@ -44,6 +44,40 @@ def get_connection():
     return connection
 
 
+# Extend existing tables without removing records
+def migrate_database(connection):
+
+    for table_name in [
+        "accident_mentions",
+        "accident_events"
+    ]:
+
+        existing_columns = {
+            column["name"]
+            for column in connection.execute(
+                f"PRAGMA table_info({table_name})"
+            ).fetchall()
+        }
+
+        for column_name in [
+            "fatality_qualifier",
+            "injury_qualifier"
+        ]:
+
+            if column_name not in existing_columns:
+
+                connection.execute(f"""
+                    ALTER TABLE {table_name}
+                    ADD COLUMN {column_name} TEXT
+                    CHECK (
+                        {column_name} IN (
+                            'reported',
+                            'minimum'
+                        )
+                    )
+                """)
+
+
 # Initialize database tables
 def initialize_database():
 
@@ -213,13 +247,18 @@ def initialize_database():
             CREATE INDEX IF NOT EXISTS idx_events_date
                 ON accident_events(accident_date);
 
+     
         """)
+
+        # Apply database schema updates
+        migrate_database(connection)
 
         connection.commit()
 
     finally:
 
         connection.close()
+
 
 
 # Verify database initialization
@@ -286,6 +325,31 @@ def main():
         print(f"Foreign-key violations: {len(violations)}")
 
         assert foreign_keys == 1
+
+        # Verify casualty qualifier columns
+        print("\nCasualty qualifier columns")
+        print("-" * 60)
+
+        for table_name in [
+            "accident_mentions",
+            "accident_events"
+        ]:
+
+            columns = {
+                column["name"]
+                for column in connection.execute(
+                    f"PRAGMA table_info({table_name})"
+                ).fetchall()
+            }
+
+            assert "fatality_qualifier" in columns
+            assert "injury_qualifier" in columns
+
+            print(f"{table_name}: PASSED")
+
+        print("Database migration: PASSED")
+
+
         assert integrity == "ok"
         assert len(violations) == 0
 
