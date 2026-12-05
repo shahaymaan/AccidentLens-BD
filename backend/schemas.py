@@ -97,4 +97,21 @@ class ExtractionResponse(BaseModel):
 
     annotation_status: Literal["pending"] = "pending"
 
-    requires_human_review: bool = True
+
+
+# Structured accident comparison input
+class ComparisonRequest(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid"
+    )
+
+    mention_a: AccidentMention
+    mention_b: AccidentMention
+
+
+# Integrated comparison and prediction output
+class ComparisonResponse(BaseModel):
+
+    features: LinkageRequest
+    linkage: LinkageResponse

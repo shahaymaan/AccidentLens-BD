@@ -7,10 +7,13 @@ from backend.schemas import (
     LinkageRequest,
     LinkageResponse,
     ExtractionRequest,
-    ExtractionResponse
+    ExtractionResponse,
+    ComparisonRequest,
+    ComparisonResponse
 )
 
 from backend.model_service import predict_linkage
+from backend.feature_service import generate_linkage_features
 
 from scripts.extract_llm import (
     extract_accident,
@@ -129,4 +132,55 @@ def accident_extraction(request: ExtractionRequest):
             status_code=502,
             detail="Accident information extraction failed."
         ) from error
-  
+
+
+# Automatic accident comparison and ML prediction
+@app.post(
+    "/linkage/compare",
+    tags=["Record Linkage"],
+    response_model=ComparisonResponse
+)
+def compare_accidents(request: ComparisonRequest):
+
+    try:
+
+        features = generate_linkage_features(
+            request.mention_a,
+            request.mention_b
+        )
+
+        result = predict_linkage(features)
+
+        return ComparisonResponse(
+            features=features,
+            linkage=result
+        )
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        ) from error
+
+    except (FileNotFoundError, RuntimeError):
+
+        logger.exception(
+            "Comparison model unavailable"
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="Record linkage service is unavailable."
+        )
+
+    except Exception:
+
+        logger.exception(
+            "Accident comparison failed"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Accident comparison failed."
+        )
