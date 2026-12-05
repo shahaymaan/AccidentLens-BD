@@ -3,9 +3,10 @@ from time import perf_counter
 from fastapi import Request
 
 from backend.logging_config import configure_logging
+from backend.security import require_api_key
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Depends
 
 
 from backend.schemas import (
@@ -75,6 +76,7 @@ async def lifespan(app: FastAPI):
     )
 
 # Initialize the FastAPI application
+
 app = FastAPI(
     title="AccidentLens BD API",
     description=(
@@ -82,8 +84,10 @@ app = FastAPI(
         "data generation and collaborative HFACS assessment."
     ),
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
+    dependencies=[Depends(require_api_key)]
 )
+
 
 # Record API activity and processing time
 @app.middleware("http")
