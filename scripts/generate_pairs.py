@@ -62,6 +62,23 @@ def category_match(a, b):
 
     return int(a.strip().casefold() == b.strip().casefold())
 
+# Compare upazilas within their respective districts
+def upazila_match(a, b):
+
+    districts = category_match(
+        a["district"], b["district"]
+    )
+
+    upazilas = category_match(
+        a["upazila"], b["upazila"]
+    )
+
+    if districts is None or upazilas is None:
+        return None
+
+    return int(districts == 1 and upazilas == 1)
+
+
 
 # Calculate location string similarity
 def text_similarity(a, b):
@@ -118,9 +135,11 @@ for a, b in combinations(eligible_mentions, 2):
         "district_match": category_match(
             a["district"], b["district"]
         ),
+        "upazila_match": upazila_match(a, b),
         "category_match": category_match(
             a["accident_category"], b["accident_category"]
         ),
+
         "location_similarity": text_similarity(
             a["location"], b["location"]
         ),
