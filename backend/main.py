@@ -18,7 +18,8 @@ from backend.schemas import (
     RegisteredMention,
     EventCreationRequest,
     EventCreationResponse,
-    RegisteredEvent
+    RegisteredEvent,
+    EventLinkRequest
 )
 
 
@@ -37,7 +38,9 @@ from backend.retrieval_service import (
 )
 from backend.event_service import (
     create_event,
+    link_mentions,
     MentionNotFoundError,
+    EventNotFoundError,
     EventConflictError
 )
 from scripts.extract_llm import (
@@ -401,4 +404,55 @@ def list_events(
         raise HTTPException(
             status_code=500,
             detail="Accident event retrieval failed."
+        )
+
+# Link additional reports to an existing accident event
+@app.post(
+    "/events/link",
+    tags=["Accident Database"],
+    response_model=EventCreationResponse
+)
+def link_accident_mentions(request: EventLinkRequest):
+
+    try:
+
+        result = link_mentions(request)
+
+        logger.info(
+            "Additional mentions linked to event: %s",
+            result.event_id
+        )
+
+        return result
+
+    except (MentionNotFoundError, EventNotFoundError) as error:
+
+        raise HTTPException(
+            status_code=404,
+            detail=str(error)
+        ) from error
+
+    except EventConflictError as error:
+
+        raise HTTPException(
+            status_code=409,
+            detail=str(error)
+        ) from error
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        ) from error
+
+    except Exception:
+
+        logger.exception(
+            "Accident mention linking failed"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Accident mention linking failed."
         )

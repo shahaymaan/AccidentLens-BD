@@ -5,7 +5,8 @@ from backend.database import get_connection
 
 from backend.schemas import (
     EventCreationRequest,
-    EventCreationResponse
+    EventCreationResponse,
+    EventLinkRequest
 )
 
 from backend.feature_service import adapt_mention
@@ -172,5 +173,127 @@ def create_event(request: EventCreationRequest):
                 """,
                 [event_id, *mention_ids]
             )
+
+    return response
+
+class EventNotFoundError(Exception):
+    pass
+
+
+# Link additional mentions to an existing reviewed event
+def link_mentions(request: EventLinkRequest):
+
+    mention_ids = request.mention_ids
+
+    if len(mention_ids) != len(set(mention_ids)):
+
+        raise ValueError(
+            "Duplicate mention IDs are not permitted."
+        )
+
+    response = EventCreationResponse(
+        event_id=request.event_id,
+        mention_ids=mention_ids
+    )
+
+    placeholders = ",".join(
+        "?" for _ in mention_ids
+    )
+
+    with closing(get_connection()) as connection:
+
+        with connection:
+
+            connection.execute("BEGIN IMMEDIATE")
+
+            event = connection.execute("""
+
+                SELECT
+                    verification_status,
+                    conflict_notes
+
+                FROM accident_events
+
+                WHERE event_id = ?
+
+            """, (request.event_id,)).fetchone()
+
+            if event is None:
+
+                raise EventNotFoundError(
+                    "Accident event not found."
+                )
+
+            if event["verification_status"] != "reviewed":
+
+                raise EventConflictError(
+                    "The existing event must be reviewed."
+                )
+
+            rows = connection.execute(
+                f"""
+                SELECT mention_id, event_id
+
+                FROM accident_mentions
+
+                WHERE mention_id IN ({placeholders})
+                """,
+                mention_ids
+            ).fetchall()
+
+            found_ids = {
+                row["mention_id"] for row in rows
+            }
+
+            missing_ids = set(mention_ids) - found_ids
+
+            if missing_ids:
+
+                raise MentionNotFoundError(
+                    "Mention not found: "
+                    + ", ".join(sorted(missing_ids))
+                )
+
+            if any(
+                row["event_id"] is not None
+                for row in rows
+            ):
+
+                raise EventConflictError(
+                    "One or more mentions are already "
+                    "assigned to an accident event."
+                )
+
+            # Assign additional mentions
+            connection.execute(
+                f"""
+                UPDATE accident_mentions
+
+                SET event_id = ?,
+                    annotation_status = 'reviewed'
+
+                WHERE mention_id IN ({placeholders})
+                """,
+                [request.event_id, *mention_ids]
+            )
+
+            # Preserve previous notes and append new evidence
+            previous_notes = event["conflict_notes"] or ""
+
+            new_notes = (
+                previous_notes
+                + "\nAdditional report review: "
+                + request.review_notes
+            ).strip()
+
+            connection.execute("""
+
+                UPDATE accident_events
+
+                SET conflict_notes = ?
+
+                WHERE event_id = ?
+
+            """, (new_notes, request.event_id))
 
     return response

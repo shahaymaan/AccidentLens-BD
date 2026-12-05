@@ -288,3 +288,25 @@ class RegisteredEvent(BaseModel):
     supporting_report_count: int = Field(ge=0)
 
     linked_mention_count: int = Field(ge=0)
+
+# Link additional mentions to an existing event
+class EventLinkRequest(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True
+    )
+
+    event_id: str = Field(min_length=1)
+
+    mention_ids: list[str] = Field(
+        min_length=1,
+        max_length=100
+    )
+
+    review_notes: str = Field(
+        min_length=1,
+        max_length=5000
+    )
+
+    confirmed: Literal[True]
