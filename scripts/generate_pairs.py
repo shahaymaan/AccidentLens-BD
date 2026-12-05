@@ -11,16 +11,7 @@ DATA_DIR = PROJECT_ROOT / "data" / "raw"
 INPUT_FILE = DATA_DIR / "accident_mentions.csv"
 OUTPUT_FILE = DATA_DIR / "pilot_pairs.csv"
 
-# Load accident mentions
-with open(INPUT_FILE, encoding="utf-8-sig", newline="") as file:
-    mentions = list(csv.DictReader(file))
 
-# Select only reviewed mentions with assigned event IDs
-eligible_mentions = [
-    mention for mention in mentions
-    if mention["annotation_status"] == "reviewed"
-    and mention["event_id"].strip()
-]
 
 
 # Calculate accident date difference
@@ -116,18 +107,11 @@ def numeric_difference(a, b):
     return abs(int(a) - int(b))
 
 
-# Generate accident mention pairs
-pairs = []
 
-for a, b in combinations(eligible_mentions, 2):
+# Generate comparison features for two accident mentions
+def build_pair_features(a, b):
 
-    # Exclude mentions from the same article
-    if a["report_id"] == b["report_id"]:
-        continue
-
-    pair = {
-        "mention_id_a": a["mention_id"],
-        "mention_id_b": b["mention_id"],
+    return {
         "date_difference_days": date_difference(
             a["accident_date"], b["accident_date"]
         ),
@@ -139,7 +123,6 @@ for a, b in combinations(eligible_mentions, 2):
         "category_match": category_match(
             a["accident_category"], b["accident_category"]
         ),
-
         "location_similarity": text_similarity(
             a["location"], b["location"]
         ),
@@ -151,41 +134,102 @@ for a, b in combinations(eligible_mentions, 2):
         ),
         "injury_difference": numeric_difference(
             a["injuries"], b["injuries"]
-        ),
-        "same_accident": int(a["event_id"] == b["event_id"])
+        )
     }
 
-    pairs.append(pair)
+
+# Generate labelled pairs for ML development
+def main(input_file=INPUT_FILE, output_file=OUTPUT_FILE):
+
+    # Load accident mentions
+    with open(
+        input_file,
+        encoding="utf-8-sig",
+        newline=""
+    ) as file:
+
+        mentions = list(csv.DictReader(file))
+
+    # Select reviewed mentions with assigned event IDs
+    eligible_mentions = [
+        mention for mention in mentions
+        if mention["annotation_status"] == "reviewed"
+        and mention["event_id"].strip()
+    ]
+
+    pairs = []
+
+    for a, b in combinations(eligible_mentions, 2):
+
+        # Exclude mentions from the same article
+        if a["report_id"] == b["report_id"]:
+            continue
+
+        pair = {
+            "mention_id_a": a["mention_id"],
+            "mention_id_b": b["mention_id"],
+            **build_pair_features(a, b),
+            "same_accident": int(
+                a["event_id"] == b["event_id"]
+            )
+        }
+
+        pairs.append(pair)
+
+    # Display results
+    print("AccidentLens BD - Pilot Pair Generation")
+    print("-" * 50)
+
+    print(f"Total mentions: {len(mentions)}")
+    print(f"Eligible mentions: {len(eligible_mentions)}")
+    print(f"Excluded mentions: {len(mentions) - len(eligible_mentions)}")
+    print(f"Generated pairs: {len(pairs)}")
+
+    positive_pairs = sum(
+        pair["same_accident"] == 1
+        for pair in pairs
+    )
+
+    negative_pairs = sum(
+        pair["same_accident"] == 0
+        for pair in pairs
+    )
+
+    print(f"Positive pairs: {positive_pairs}")
+    print(f"Negative pairs: {negative_pairs}")
+
+    # Display individual pair features
+    for pair in pairs:
+
+        print("\nPair details:")
+
+        for key, value in pair.items():
+            print(f"{key}: {value}")
+
+    # Export generated pairs
+    if pairs:
+
+        with open(
+            output_file,
+            "w",
+            encoding="utf-8-sig",
+            newline=""
+        ) as file:
+
+            writer = csv.DictWriter(
+                file,
+                fieldnames=list(pairs[0].keys())
+            )
+
+            writer.writeheader()
+            writer.writerows(pairs)
+
+        print(f"\nPilot pairs saved to: {output_file}")
+
+    else:
+
+        print("\nNo eligible pairs available.")
 
 
-# Display results
-print("AccidentLens BD - Pilot Pair Generation")
-print("-" * 50)
-
-print(f"Total mentions: {len(mentions)}")
-print(f"Eligible mentions: {len(eligible_mentions)}")
-print(f"Excluded mentions: {len(mentions) - len(eligible_mentions)}")
-print(f"Generated pairs: {len(pairs)}")
-
-positive_pairs = sum(pair["same_accident"] == 1 for pair in pairs)
-negative_pairs = sum(pair["same_accident"] == 0 for pair in pairs)
-
-print(f"Positive pairs: {positive_pairs}")
-print(f"Negative pairs: {negative_pairs}")
-
-# Display individual pair features
-for pair in pairs:
-    print("\nPair details:")
-    for key, value in pair.items():
-        print(f"{key}: {value}")
-
-# Export generated pairs
-if pairs:
-    with open(OUTPUT_FILE, "w", encoding="utf-8-sig", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=list(pairs[0].keys()))
-        writer.writeheader()
-        writer.writerows(pairs)
-
-    print(f"\nPilot pairs saved to: {OUTPUT_FILE}")
-else:
-    print("\nNo eligible pairs available.")
+if __name__ == "__main__":
+    main()
