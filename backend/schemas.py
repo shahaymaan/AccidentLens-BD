@@ -213,3 +213,61 @@ class RegisteredMention(BaseModel):
     annotation_status: Literal[
         "pending", "reviewed", "uncertain"
     ]
+
+# Researcher-approved consolidated accident information
+class EventDetails(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True
+    )
+
+    accident_date: str | None
+    accident_time: str | None
+
+    division: str | None
+    district: str | None
+    upazila: str | None
+    location: str | None
+
+    accident_category: Literal[
+        "Road", "Railway", "Level Crossing"
+    ]
+
+    accident_type: str | None
+    vehicle_types: list[str]
+
+    fatalities: int | None = Field(ge=0)
+    fatality_qualifier: Literal[
+        "reported", "minimum"
+    ] | None
+
+    injuries: int | None = Field(ge=0)
+    injury_qualifier: Literal[
+        "reported", "minimum"
+    ] | None
+
+
+# Human-approved event creation request
+class EventCreationRequest(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    mention_ids: list[str] = Field(
+        min_length=1,
+        max_length=100
+    )
+
+    accident: EventDetails
+
+    conflict_notes: str | None = None
+
+    confirmed: Literal[True]
+
+
+# Confirm event creation and mention assignment
+class EventCreationResponse(BaseModel):
+
+    event_id: str
+    mention_ids: list[str]
+    verification_status: Literal["reviewed"] = "reviewed"

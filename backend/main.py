@@ -15,7 +15,9 @@ from backend.schemas import (
     DiscoveryResponse,
     RegistrationRequest,
     RegistrationResponse,
-    RegisteredMention
+    RegisteredMention,
+    EventCreationRequest,
+    EventCreationResponse
 )
 
 
@@ -29,6 +31,11 @@ from backend.registration_service import (
     DuplicateReportError
 )
 from backend.retrieval_service import retrieve_reports
+from backend.event_service import (
+    create_event,
+    MentionNotFoundError,
+    EventConflictError
+)
 from scripts.extract_llm import (
     extract_accident,
     MODEL_NAME
@@ -308,4 +315,57 @@ def list_reports(
         raise HTTPException(
             status_code=500,
             detail="Accident report retrieval failed."
+        )
+
+# Create a human-approved consolidated accident event
+@app.post(
+    "/events/create",
+    tags=["Accident Database"],
+    response_model=EventCreationResponse,
+    status_code=201
+)
+def create_accident_event(request: EventCreationRequest):
+
+    try:
+
+        result = create_event(request)
+
+        logger.info(
+            "Event created: %s, linked mentions: %s",
+            result.event_id,
+            len(result.mention_ids)
+        )
+
+        return result
+
+    except MentionNotFoundError as error:
+
+        raise HTTPException(
+            status_code=404,
+            detail=str(error)
+        ) from error
+
+    except EventConflictError as error:
+
+        raise HTTPException(
+            status_code=409,
+            detail=str(error)
+        ) from error
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        ) from error
+
+    except Exception:
+
+        logger.exception(
+            "Accident event creation failed"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Accident event creation failed."
         )
