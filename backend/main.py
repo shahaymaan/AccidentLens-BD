@@ -1,7 +1,7 @@
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 
 
 from backend.schemas import (
@@ -14,7 +14,8 @@ from backend.schemas import (
     ComparisonResponse,
     DiscoveryResponse,
     RegistrationRequest,
-    RegistrationResponse
+    RegistrationResponse,
+    RegisteredMention
 )
 
 
@@ -27,7 +28,7 @@ from backend.registration_service import (
     register_accident,
     DuplicateReportError
 )
-
+from backend.retrieval_service import retrieve_reports
 from scripts.extract_llm import (
     extract_accident,
     MODEL_NAME
@@ -278,4 +279,33 @@ def register_report(request: RegistrationRequest):
         raise HTTPException(
             status_code=500,
             detail="Accident report registration failed."
+        )
+
+# Retrieve registered accident reports
+@app.get(
+    "/reports",
+    tags=["Accident Database"],
+    response_model=list[RegisteredMention]
+)
+def list_reports(
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0)
+):
+
+    try:
+
+        return retrieve_reports(
+            limit=limit,
+            offset=offset
+        )
+
+    except Exception:
+
+        logger.exception(
+            "Accident report retrieval failed"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Accident report retrieval failed."
         )

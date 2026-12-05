@@ -194,3 +194,22 @@ class RegistrationResponse(BaseModel):
     annotation_status: Literal["pending"] = "pending"
 
     requires_human_review: bool = True
+
+# Retrieve registered accident information
+class RegisteredMention(BaseModel):
+
+    report_id: str
+    mention_id: str
+    event_id: str | None
+
+    source: str
+    language: Literal["bn", "en"]
+    source_url: str
+    publication_date: str | None
+    retrieved_at: str | None
+
+    accident: AccidentMention
+
+    annotation_status: Literal[
+        "pending", "reviewed", "uncertain"
+    ]
