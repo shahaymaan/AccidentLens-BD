@@ -2,6 +2,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ConfigDict
 
+from scripts.extract_llm import AccidentMention
+
 
 # System health response
 class HealthResponse(BaseModel):
@@ -70,4 +72,29 @@ class LinkageResponse(BaseModel):
     intercept: float
     log_odds: float
     contributions: list[FeatureContribution]
+    requires_human_review: bool = True
+
+# Bilingual accident extraction input
+class ExtractionRequest(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True
+    )
+
+    article_text: str = Field(
+        min_length=1,
+        max_length=20000
+    )
+
+
+# Structured accident extraction output
+class ExtractionResponse(BaseModel):
+
+    model_name: str
+
+    accident: AccidentMention
+
+    annotation_status: Literal["pending"] = "pending"
+
     requires_human_review: bool = True

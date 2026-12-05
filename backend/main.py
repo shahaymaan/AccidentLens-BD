@@ -5,10 +5,17 @@ from fastapi import FastAPI, HTTPException
 from backend.schemas import (
     HealthResponse,
     LinkageRequest,
-    LinkageResponse
+    LinkageResponse,
+    ExtractionRequest,
+    ExtractionResponse
 )
 
 from backend.model_service import predict_linkage
+
+from scripts.extract_llm import (
+    extract_accident,
+    MODEL_NAME
+)
 
 
 logger = logging.getLogger(__name__)
@@ -75,4 +82,51 @@ def linkage_prediction(request: LinkageRequest):
             status_code=500,
             detail="Record linkage prediction failed."
         )
-   
+ 
+# Bilingual accident information extraction
+@app.post(
+    "/extraction/extract",
+    tags=["Accident Extraction"],
+    response_model=ExtractionResponse
+)
+def accident_extraction(request: ExtractionRequest):
+
+    try:
+
+        extracted = extract_accident(
+            request.article_text
+        )
+
+        return ExtractionResponse(
+            model_name=MODEL_NAME,
+            accident=extracted,
+            annotation_status="pending",
+            requires_human_review=True
+        )
+
+    except Exception as error:
+
+        error_code = getattr(error, "code", None)
+
+        # Log error metadata without exposing credentials
+        logger.warning(
+            "Extraction failed: %s, code: %s",
+            type(error).__name__,
+            error_code
+        )
+
+        if error_code in (429, 503, 504):
+
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "Extraction service is temporarily "
+                    "unavailable. Please try again later."
+                )
+            ) from error
+
+        raise HTTPException(
+            status_code=502,
+            detail="Accident information extraction failed."
+        ) from error
+  
