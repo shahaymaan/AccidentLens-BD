@@ -115,3 +115,45 @@ class ComparisonResponse(BaseModel):
 
     features: LinkageRequest
     linkage: LinkageResponse
+
+
+# Discovered accident report metadata
+class DiscoveryCandidate(BaseModel):
+
+    source: str
+    language: Literal["bn", "en"]
+    title: str
+    source_url: str
+    published_raw: str | None
+    discovery_status: Literal["candidate"]
+
+
+# Individual news source retrieval status
+class DiscoverySourceStatus(BaseModel):
+
+    source: str
+    status: Literal["success", "failed"]
+
+    feed_format: Literal["RSS", "Atom"] | None = None
+
+    available_articles: int | None = Field(
+        default=None,
+        ge=0
+    )
+
+    candidate_articles: int | None = Field(
+        default=None,
+        ge=0
+    )
+
+    error_type: str | None = None
+
+
+# Combined news discovery response
+class DiscoveryResponse(BaseModel):
+
+    sources: list[DiscoverySourceStatus]
+
+    total_candidates: int = Field(ge=0)
+
+    candidates: list[DiscoveryCandidate]

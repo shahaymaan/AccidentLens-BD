@@ -2,6 +2,7 @@ import logging
 
 from fastapi import FastAPI, HTTPException
 
+
 from backend.schemas import (
     HealthResponse,
     LinkageRequest,
@@ -9,11 +10,14 @@ from backend.schemas import (
     ExtractionRequest,
     ExtractionResponse,
     ComparisonRequest,
-    ComparisonResponse
+    ComparisonResponse,
+    DiscoveryResponse
 )
+
 
 from backend.model_service import predict_linkage
 from backend.feature_service import generate_linkage_features
+from backend.discovery_service import discover_accident_reports
 
 from scripts.extract_llm import (
     extract_accident,
@@ -183,4 +187,31 @@ def compare_accidents(request: ComparisonRequest):
         raise HTTPException(
             status_code=500,
             detail="Accident comparison failed."
+        )
+
+# Discover candidate accident news reports
+@app.get(
+    "/discovery/search",
+    tags=["Accident Discovery"],
+    response_model=DiscoveryResponse
+)
+def search_accident_reports():
+
+    try:
+
+        results = discover_accident_reports()
+
+        return DiscoveryResponse.model_validate(
+            results
+        )
+
+    except Exception:
+
+        logger.exception(
+            "Accident news discovery failed"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Accident news discovery failed."
         )
