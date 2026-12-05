@@ -92,16 +92,19 @@ print(
 )
 
 # Assess missing feature values
+
 feature_names = [
     "date_difference_days",
     "time_difference_minutes",
     "district_match",
+    "upazila_match",
     "category_match",
     "location_similarity",
     "vehicle_similarity",
     "fatality_difference",
     "injury_difference"
 ]
+
 
 print("\nMissing feature values")
 print("-" * 50)
