@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from backend.schemas import HealthResponse
 
 
 # Initialize the FastAPI application
@@ -13,7 +14,11 @@ app = FastAPI(
 
 
 # Health check endpoint
-@app.get("/health", tags=["System"])
+@app.get(
+    "/health",
+    tags=["System"],
+    response_model=HealthResponse
+)
 def health_check():
 
     return {
