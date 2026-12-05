@@ -1,4 +1,7 @@
 from typing import Literal
+from datetime import date
+
+from pydantic import HttpUrl
 
 from pydantic import BaseModel, Field, ConfigDict
 
@@ -149,6 +152,7 @@ class DiscoverySourceStatus(BaseModel):
     error_type: str | None = None
 
 
+
 # Combined news discovery response
 class DiscoveryResponse(BaseModel):
 
@@ -157,3 +161,36 @@ class DiscoveryResponse(BaseModel):
     total_candidates: int = Field(ge=0)
 
     candidates: list[DiscoveryCandidate]
+
+
+# Register a source report and extracted accident mention
+class RegistrationRequest(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True
+    )
+
+    source: str = Field(
+        min_length=1,
+        max_length=200
+    )
+
+    language: Literal["bn", "en"]
+
+    source_url: HttpUrl
+
+    publication_date: date | None = None
+
+    accident: AccidentMention
+
+
+# Confirm successful database registration
+class RegistrationResponse(BaseModel):
+
+    report_id: str
+    mention_id: str
+
+    annotation_status: Literal["pending"] = "pending"
+
+    requires_human_review: bool = True
