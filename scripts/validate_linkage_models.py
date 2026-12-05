@@ -336,7 +336,114 @@ def main():
                 .to_string(index=False)
             )
 
+    
+    # Classification threshold optimization
+    print("\nClassification threshold optimization")
+    print("=" * 60)
+
+    thresholds = np.arange(50, 100) / 100
+
+    selected_thresholds = {}
+
+    for name, model_scores in scores.items():
+
+        threshold_results = []
+
+        for threshold in thresholds:
+
+            y_pred = (
+                model_scores >= threshold
+            ).astype(int)
+
+            metrics = evaluate_predictions(
+                y,
+                y_pred
+            )
+
+            threshold_results.append({
+                "Threshold": float(threshold),
+                **metrics
+            })
+
+        results_table = pd.DataFrame(
+            threshold_results
+        )
+
+        # Rank thresholds by F1, precision and threshold
+        ranked_results = results_table.sort_values(
+            by=[
+                "F1-score",
+                "Precision",
+                "Threshold"
+            ],
+            ascending=[False, False, False]
+        )
+
+        best = ranked_results.iloc[0]
+
+        selected_thresholds[name] = {
+            "Threshold": best["Threshold"],
+            "Accuracy": best["Accuracy"],
+            "Precision": best["Precision"],
+            "Recall": best["Recall"],
+            "F1-score": best["F1-score"],
+            "Balanced accuracy": best["Balanced accuracy"],
+            "False positives": int(best["False positives"]),
+            "False negatives": int(best["False negatives"])
+        }
+
+        display_columns = [
+            "Threshold",
+            "Accuracy",
+            "Precision",
+            "Recall",
+            "F1-score",
+            "False positives",
+            "False negatives"
+        ]
+
+        print(f"\n{name} - Threshold sensitivity")
+        print("-" * 60)
+
+        selected_rows = results_table[
+            results_table["Threshold"].isin([
+                0.50, 0.60, 0.70, 0.80,
+                0.85, 0.90, 0.95, 0.99
+            ])
+        ]
+
+        print(
+            selected_rows[display_columns]
+            .round(4)
+            .to_string(index=False)
+        )
+
+        print("\nTop five thresholds")
+        print("-" * 60)
+
+        print(
+            ranked_results[display_columns]
+            .head(5)
+            .round(4)
+            .to_string(index=False)
+        )
+
+        print(
+            f"\nSelected threshold: "
+            f"{best['Threshold']:.2f}"
+        )
+
+    print("\nOptimized model comparison")
+    print("=" * 60)
+
+    print(
+        pd.DataFrame(selected_thresholds)
+        .round(4)
+        .to_string()
+    )
+
     print("\nInternal model validation completed.")
+
 
 
 if __name__ == "__main__":
