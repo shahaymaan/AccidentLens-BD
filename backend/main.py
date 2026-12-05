@@ -1,4 +1,8 @@
 import logging
+from time import perf_counter
+from fastapi import Request
+
+from backend.logging_config import configure_logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Query
@@ -52,14 +56,24 @@ from scripts.extract_llm import (
 logger = logging.getLogger(__name__)
 
 # Initialize the database during application startup
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
+    configure_logging()
+
     initialize_database()
 
-    logger.info("Database initialization completed")
+    logger.info(
+        "Database initialization completed"
+    )
 
     yield
+
+    logger.info(
+        "AccidentLens BD API shutting down"
+    )
+
 # Initialize the FastAPI application
 app = FastAPI(
     title="AccidentLens BD API",
@@ -70,6 +84,44 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan
 )
+
+# Record API activity and processing time
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+
+    start_time = perf_counter()
+
+    status_code = 500
+
+    try:
+
+        response = await call_next(request)
+
+        status_code = response.status_code
+
+        return response
+
+    finally:
+
+        duration = (
+            perf_counter() - start_time
+        ) * 1000
+
+        route = request.scope.get("route")
+
+        route_path = getattr(
+            route,
+            "path",
+            "unmatched"
+        )
+
+        logger.info(
+            "%s %s | Status: %s | Duration: %.2f ms",
+            request.method,
+            route_path,
+            status_code,
+            duration
+        )
 
 
 # Health check endpoint
