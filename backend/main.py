@@ -17,7 +17,8 @@ from backend.schemas import (
     RegistrationResponse,
     RegisteredMention,
     EventCreationRequest,
-    EventCreationResponse
+    EventCreationResponse,
+    RegisteredEvent
 )
 
 
@@ -30,7 +31,10 @@ from backend.registration_service import (
     register_accident,
     DuplicateReportError
 )
-from backend.retrieval_service import retrieve_reports
+from backend.retrieval_service import (
+    retrieve_reports,
+    retrieve_events
+)
 from backend.event_service import (
     create_event,
     MentionNotFoundError,
@@ -368,4 +372,33 @@ def create_accident_event(request: EventCreationRequest):
         raise HTTPException(
             status_code=500,
             detail="Accident event creation failed."
+        )
+
+# Retrieve consolidated accident events
+@app.get(
+    "/events",
+    tags=["Accident Database"],
+    response_model=list[RegisteredEvent]
+)
+def list_events(
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0)
+):
+
+    try:
+
+        return retrieve_events(
+            limit=limit,
+            offset=offset
+        )
+
+    except Exception:
+
+        logger.exception(
+            "Accident event retrieval failed"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Accident event retrieval failed."
         )

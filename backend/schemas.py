@@ -271,3 +271,20 @@ class EventCreationResponse(BaseModel):
     event_id: str
     mention_ids: list[str]
     verification_status: Literal["reviewed"] = "reviewed"
+
+# Retrieve consolidated accident events
+class RegisteredEvent(BaseModel):
+
+    event_id: str
+
+    accident: EventDetails
+
+    verification_status: Literal[
+        "pending", "reviewed", "uncertain"
+    ]
+
+    conflict_notes: str | None
+
+    supporting_report_count: int = Field(ge=0)
+
+    linked_mention_count: int = Field(ge=0)

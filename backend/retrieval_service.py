@@ -3,7 +3,11 @@ import json
 from contextlib import closing
 
 from backend.database import get_connection
-from backend.schemas import RegisteredMention
+from backend.schemas import (
+    RegisteredMention,
+    RegisteredEvent,
+    EventDetails
+)
 from scripts.extract_llm import AccidentMention
 
 
@@ -76,6 +80,98 @@ def retrieve_reports(limit=100, offset=0):
                 retrieved_at=record["retrieved_at"],
                 accident=accident,
                 annotation_status=record["annotation_status"]
+            )
+        )
+
+    return results
+
+# Retrieve consolidated accident events
+def retrieve_events(limit=100, offset=0):
+
+    with closing(get_connection()) as connection:
+
+        rows = connection.execute("""
+
+            SELECT
+                e.*,
+
+                COALESCE(
+                    counts.supporting_report_count, 0
+                ) AS supporting_report_count,
+
+                COALESCE(
+                    counts.linked_mention_count, 0
+                ) AS linked_mention_count
+
+            FROM accident_events AS e
+
+            LEFT JOIN (
+
+                SELECT
+                    event_id,
+                    COUNT(DISTINCT report_id)
+                        AS supporting_report_count,
+                    COUNT(*)
+                        AS linked_mention_count
+
+                FROM accident_mentions
+
+                WHERE event_id IS NOT NULL
+
+                GROUP BY event_id
+
+            ) AS counts
+
+                ON e.event_id = counts.event_id
+
+            ORDER BY
+                e.accident_date DESC,
+                e.event_id
+
+            LIMIT ? OFFSET ?
+
+        """, (limit, offset)).fetchall()
+
+    results = []
+
+    for row in rows:
+
+        record = dict(row)
+
+        accident_data = {
+            field: record[field]
+            for field in EventDetails.model_fields
+        }
+
+        # Restore the original vehicle list
+        accident_data["vehicle_types"] = [
+            vehicle.strip()
+            for vehicle in (
+                record["vehicle_types"] or ""
+            ).split(";")
+            if vehicle.strip()
+        ]
+
+        accident = EventDetails.model_validate(
+            accident_data
+        )
+
+        results.append(
+            RegisteredEvent(
+                event_id=record["event_id"],
+                accident=accident,
+                verification_status=record[
+                    "verification_status"
+                ],
+                conflict_notes=record[
+                    "conflict_notes"
+                ],
+                supporting_report_count=record[
+                    "supporting_report_count"
+                ],
+                linked_mention_count=record[
+                    "linked_mention_count"
+                ]
             )
         )
 
