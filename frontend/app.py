@@ -2,6 +2,7 @@ import streamlit as st
 
 from api_client import api_request, APIError
 from discovery import show_discovery
+from extraction import show_extraction
 
 
 # Application configuration
@@ -290,6 +291,10 @@ def show_workspace():
     elif page == "News Discovery":
 
         show_discovery(st.session_state.api_key)
+
+    elif page == "AI Extraction":
+
+        show_extraction(st.session_state.api_key)
 
     else:
 
