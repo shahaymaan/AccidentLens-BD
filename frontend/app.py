@@ -1,6 +1,7 @@
 import streamlit as st
 
 from api_client import api_request, APIError
+from discovery import show_discovery
 
 
 # Application configuration
@@ -285,6 +286,10 @@ def show_workspace():
     if page == "Overview":
 
         show_overview()
+
+    elif page == "News Discovery":
+
+        show_discovery(st.session_state.api_key)
 
     else:
 
