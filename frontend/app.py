@@ -4,6 +4,7 @@ from api_client import api_request, APIError
 from discovery import show_discovery
 from extraction import show_extraction
 from linkage import show_linkage
+from consolidation import show_consolidation
 
 
 # Application configuration
@@ -299,6 +300,10 @@ def show_workspace():
     elif page == "Record Linkage":
 
         show_linkage(
+            st.session_state.api_key,
+            retrieve_all
+        )
+        show_consolidation(
             st.session_state.api_key,
             retrieve_all
         )
