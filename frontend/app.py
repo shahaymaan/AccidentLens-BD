@@ -7,6 +7,7 @@ from linkage import show_linkage
 from consolidation import show_consolidation
 from database import show_database
 from hfacs_manual import show_hfacs_manual
+from hfacs_assessment import show_hfacs_assessment
 
 
 # Application configuration
@@ -321,6 +322,13 @@ def show_workspace():
 
         show_hfacs_manual(
             st.session_state.api_key
+        )
+
+    elif page == "HFACS Assessment":
+
+        show_hfacs_assessment(
+            st.session_state.api_key,
+            retrieve_all
         )
 
     else:
