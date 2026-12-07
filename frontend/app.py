@@ -3,6 +3,7 @@ import streamlit as st
 from api_client import api_request, APIError
 from discovery import show_discovery
 from extraction import show_extraction
+from linkage import show_linkage
 
 
 # Application configuration
@@ -295,7 +296,12 @@ def show_workspace():
     elif page == "AI Extraction":
 
         show_extraction(st.session_state.api_key)
+    elif page == "Record Linkage":
 
+        show_linkage(
+            st.session_state.api_key,
+            retrieve_all
+        )
     else:
 
         st.header(page)
