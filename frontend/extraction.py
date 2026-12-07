@@ -4,6 +4,7 @@ from urllib.parse import urlsplit
 import streamlit as st
 
 from api_client import api_request, APIError
+from review import show_review
 
 
 def validate_report_input(
@@ -81,6 +82,16 @@ def show_extraction(api_key):
         "Missing information must remain unknown, and "
         "reported factors do not establish accident causation."
     )
+
+    draft = st.session_state.get(
+        "extraction_draft"
+    )
+
+    if draft is not None:
+
+        show_extraction_draft(api_key, draft)
+
+        return
 
     candidate = st.session_state.get(
         "discovery_candidate"
@@ -205,10 +216,6 @@ def show_extraction(api_key):
 
     if submitted:
 
-        st.session_state.pop(
-            "extraction_draft", None
-        )
-
         try:
 
             parsed_date = validate_report_input(
@@ -242,9 +249,7 @@ def show_extraction(api_key):
                 "accident": result["accident"]
             }
 
-            st.success(
-                "Accident information extracted successfully."
-            )
+            st.rerun()
 
         except ValueError as error:
 
@@ -254,51 +259,62 @@ def show_extraction(api_key):
 
             st.error(str(error))
 
-    draft = st.session_state.get(
-        "extraction_draft"
+
+
+def show_extraction_draft(api_key, draft):
+
+    st.subheader("Extracted accident information")
+
+    st.caption(
+        "Review the extracted information before "
+        "registering the source report."
     )
 
-    if draft is not None:
+    col1, col2 = st.columns(2)
 
-        st.divider()
+    col1.metric(
+        "Extraction model",
+        draft["model_name"]
+    )
 
-        st.subheader("Extracted accident information")
+    col2.metric(
+        "Review status",
+        draft["annotation_status"].capitalize()
+    )
 
-        st.caption(
-            "Preview of the last successful extraction."
-        )
+    st.write("Source:", draft["source"])
 
-        col1, col2 = st.columns(2)
+    st.write(
+        "Original URL:",
+        draft["source_url"]
+    )
 
-        col1.metric(
-            "Extraction model",
-            draft["model_name"]
-        )
-
-        col2.metric(
-            "Review status",
-            draft["annotation_status"].capitalize()
-        )
-
-        st.write("Source:", draft["source"])
-
-        st.write(
-            "Original URL:",
-            draft["source_url"]
-        )
+    with st.expander("Original AI extraction (JSON)"):
 
         st.json(draft["accident"])
 
+    if draft.get("registration") is None:
+
         st.warning(
             "This extraction has not been registered "
-            "in the accident database. Review and correct "
-            "the information before registration."
+            "in the accident database."
         )
 
-        if st.button("Discard extracted information"):
+    show_review(api_key, draft)
 
-            st.session_state.pop(
-                "extraction_draft", None
-            )
+    button_label = (
+        "Start another report"
+        if draft.get("registration") is not None
+        else "Discard extraction draft"
+    )
 
-            st.rerun()
+    if st.button(
+        button_label,
+        key="clear_extraction_draft"
+    ):
+
+        st.session_state.pop(
+            "extraction_draft", None
+        )
+
+        st.rerun()
