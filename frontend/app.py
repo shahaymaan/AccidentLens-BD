@@ -5,6 +5,7 @@ from discovery import show_discovery
 from extraction import show_extraction
 from linkage import show_linkage
 from consolidation import show_consolidation
+from database import show_database
 
 
 # Application configuration
@@ -304,6 +305,12 @@ def show_workspace():
             retrieve_all
         )
         show_consolidation(
+            st.session_state.api_key,
+            retrieve_all
+        )
+    elif page == "Accident Database":
+
+        show_database(
             st.session_state.api_key,
             retrieve_all
         )
