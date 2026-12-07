@@ -9,9 +9,21 @@
             "level_name": "External Factors",
             "name": "Regulatory omissions",
             "definition": "Deficiencies or omissions in external safety regulations and regulatory requirements.",
-            "keywords": ["regulation", "legislation", "regulatory gap", "legal requirements"],
+            "keywords": [
+                "regulation",
+                "legislation",
+                "regulatory gap",
+                "legal requirements"
+            ],
             "evidence_required": "Identify the relevant regulation and demonstrate its inadequacy or omission.",
-            "question": "Were applicable external safety regulations inadequate or missing?"
+            "question": "Were applicable external safety regulations inadequate or missing?",
+            "examples": {
+                "Road": "External regulations omit necessary commercial vehicle safety requirements.",
+                "Railway": "National railway regulations lack necessary inspection requirements.",
+                "Level Crossing": "Applicable regulations omit essential crossing protection standards."
+            },
+            "inclusion_criteria": "Identify an inadequate or missing external regulatory requirement relevant to the accident.",
+            "exclusion_criteria": "An adequate regulation exists but an operator fails to comply with it."
         },
         {
             "id": "V02",
@@ -19,9 +31,21 @@
             "level_name": "External Factors",
             "name": "Administrative omissions",
             "definition": "Deficiencies in external administrative oversight, enforcement or coordination.",
-            "keywords": ["enforcement", "government oversight", "inspection authority", "administrative failure"],
+            "keywords": [
+                "enforcement",
+                "government oversight",
+                "inspection authority",
+                "administrative failure"
+            ],
             "evidence_required": "Evidence of an external authority's responsibility and failure to perform it.",
-            "question": "Was an external administrative or oversight responsibility inadequately fulfilled?"
+            "question": "Was an external administrative or oversight responsibility inadequately fulfilled?",
+            "examples": {
+                "Road": "The responsible authority repeatedly fails to perform required commercial vehicle inspections.",
+                "Railway": "An external oversight authority fails to conduct required railway safety audits.",
+                "Level Crossing": "Responsible external authorities fail to coordinate mandated crossing safety inspections."
+            },
+            "inclusion_criteria": "Establish an external authority's responsibility and documented administrative or enforcement failure.",
+            "exclusion_criteria": "Internal organizational management or direct supervisory failures."
         },
         {
             "id": "IV01",
@@ -29,9 +53,21 @@
             "level_name": "Organizational Influences",
             "name": "Human resources",
             "definition": "Organizational deficiencies in staffing, recruitment, qualifications or personnel allocation.",
-            "keywords": ["staff shortage", "recruitment", "qualification", "staffing"],
+            "keywords": [
+                "staff shortage",
+                "recruitment",
+                "qualification",
+                "staffing"
+            ],
             "evidence_required": "Staffing, recruitment or qualification records.",
-            "question": "Did organizational personnel management create unsafe conditions?"
+            "question": "Did organizational personnel management create unsafe conditions?",
+            "examples": {
+                "Road": "A bus operator assigns insufficient qualified drivers to its services.",
+                "Railway": "Railway staffing policies create a shortage of qualified maintenance personnel.",
+                "Level Crossing": "The organization fails to provide sufficient trained crossing attendants."
+            },
+            "inclusion_criteria": "Evidence of organizational staffing, recruitment, qualification or personnel allocation deficiencies.",
+            "exclusion_criteria": "An isolated inappropriate assignment made by an individual supervisor."
         },
         {
             "id": "IV02",
@@ -39,9 +75,21 @@
             "level_name": "Organizational Influences",
             "name": "Financial resources",
             "definition": "Inadequate or inappropriate allocation of financial resources affecting safety.",
-            "keywords": ["budget", "funding", "cost cutting", "financial constraints"],
+            "keywords": [
+                "budget",
+                "funding",
+                "cost cutting",
+                "financial constraints"
+            ],
             "evidence_required": "Financial or budgetary evidence connecting resource decisions to safety deficiencies.",
-            "question": "Were safety-related activities affected by financial resource decisions?"
+            "question": "Were safety-related activities affected by financial resource decisions?",
+            "examples": {
+                "Road": "Budget reductions prevent necessary fleet safety maintenance.",
+                "Railway": "Insufficient maintenance funding prevents required track rehabilitation.",
+                "Level Crossing": "Documented funding restrictions delay necessary crossing safety improvements."
+            },
+            "inclusion_criteria": "Connect organizational financial decisions to an identifiable safety deficiency.",
+            "exclusion_criteria": "Equipment failure without evidence of a relevant financial decision."
         },
         {
             "id": "IV03",
@@ -49,9 +97,21 @@
             "level_name": "Organizational Influences",
             "name": "Equipment resources",
             "definition": "Organizational deficiencies in the selection, provision or allocation of equipment.",
-            "keywords": ["procurement", "equipment shortage", "unsuitable equipment", "resource allocation"],
+            "keywords": [
+                "procurement",
+                "equipment shortage",
+                "unsuitable equipment",
+                "resource allocation"
+            ],
             "evidence_required": "Equipment procurement, allocation or availability records.",
-            "question": "Was appropriate safety-related equipment inadequately provided?"
+            "question": "Was appropriate safety-related equipment inadequately provided?",
+            "examples": {
+                "Road": "A transport operator fails to provide suitable vehicle inspection equipment.",
+                "Railway": "An organization purchases unsuitable track inspection instruments.",
+                "Level Crossing": "The railway organization fails to provide appropriate crossing warning equipment."
+            },
+            "inclusion_criteria": "Evidence of inadequate organizational equipment selection, provision or allocation.",
+            "exclusion_criteria": "An isolated equipment malfunction without evidence of resource management deficiencies."
         },
         {
             "id": "IV04",
@@ -59,9 +119,21 @@
             "level_name": "Organizational Influences",
             "name": "Operational standards",
             "definition": "Inadequate organizational technical or operational safety standards.",
-            "keywords": ["technical standard", "maintenance standard", "operating standard", "design standard"],
+            "keywords": [
+                "technical standard",
+                "maintenance standard",
+                "operating standard",
+                "design standard"
+            ],
             "evidence_required": "Relevant standards and evidence of their inadequacy.",
-            "question": "Were organizational technical or operational standards inadequate?"
+            "question": "Were organizational technical or operational standards inadequate?",
+            "examples": {
+                "Road": "A fleet operator's internal brake inspection standards are inadequate.",
+                "Railway": "Organizational track maintenance standards omit necessary inspection criteria.",
+                "Level Crossing": "Internal crossing equipment inspection standards are inadequate."
+            },
+            "inclusion_criteria": "Identify an inadequate organizational technical or operational standard.",
+            "exclusion_criteria": "Noncompliance with an otherwise adequate standard."
         },
         {
             "id": "IV05",
@@ -69,9 +141,22 @@
             "level_name": "Organizational Influences",
             "name": "System policies and procedures",
             "definition": "Deficiencies in organizational policies, procedures, instructions or management systems.",
-            "keywords": ["policy", "procedure", "SOP", "management system", "emergency plan"],
+            "keywords": [
+                "policy",
+                "procedure",
+                "SOP",
+                "management system",
+                "emergency plan"
+            ],
             "evidence_required": "Applicable policies or procedures and documented deficiencies.",
-            "question": "Did inadequate organizational policies or procedures contribute to unsafe conditions?"
+            "question": "Did inadequate organizational policies or procedures contribute to unsafe conditions?",
+            "examples": {
+                "Road": "Company procedures fail to establish appropriate responses to vehicle defects.",
+                "Railway": "Railway procedures omit necessary communication during maintenance operations.",
+                "Level Crossing": "Organizational instructions fail to address crossing gate malfunction procedures."
+            },
+            "inclusion_criteria": "Evidence of inadequate organizational policies, instructions or procedures.",
+            "exclusion_criteria": "An individual failure to follow an otherwise adequate procedure."
         },
         {
             "id": "IV06",
@@ -79,9 +164,21 @@
             "level_name": "Organizational Influences",
             "name": "Safety culture and programs",
             "definition": "Organizational safety priorities, practices or safety management programs that inadequately support safety.",
-            "keywords": ["safety culture", "safety program", "safety climate", "safety management"],
+            "keywords": [
+                "safety culture",
+                "safety program",
+                "safety climate",
+                "safety management"
+            ],
             "evidence_required": "Evidence of organizational practices, management priorities or safety program deficiencies.",
-            "question": "Were organizational safety culture or safety programs deficient?"
+            "question": "Were organizational safety culture or safety programs deficient?",
+            "examples": {
+                "Road": "Company management routinely prioritizes trip completion over documented safety concerns.",
+                "Railway": "Railway management systematically discourages reporting of safety incidents.",
+                "Level Crossing": "The organization lacks an effective crossing safety reporting and follow-up program."
+            },
+            "inclusion_criteria": "Evidence of systematic organizational safety priorities or safety program deficiencies.",
+            "exclusion_criteria": "A single unsafe act without evidence of broader organizational practices."
         },
         {
             "id": "III01",
@@ -89,9 +186,21 @@
             "level_name": "Unsafe Supervision",
             "name": "Inadequate supervision",
             "definition": "Insufficient guidance, monitoring, instruction or oversight by supervisors.",
-            "keywords": ["poor supervision", "lack of monitoring", "insufficient guidance", "training oversight"],
+            "keywords": [
+                "poor supervision",
+                "lack of monitoring",
+                "insufficient guidance",
+                "training oversight"
+            ],
             "evidence_required": "Evidence of supervisory responsibility and inadequate performance.",
-            "question": "Was operational supervision or guidance inadequate?"
+            "question": "Was operational supervision or guidance inadequate?",
+            "examples": {
+                "Road": "A fleet supervisor fails to monitor required driver safety checks.",
+                "Railway": "A supervisor provides inadequate guidance to track maintenance workers.",
+                "Level Crossing": "A crossing supervisor fails to provide required operating instructions."
+            },
+            "inclusion_criteria": "Establish inadequate guidance, monitoring, training oversight or supervision.",
+            "exclusion_criteria": "A broader organizational staffing or policy deficiency without specific supervisory failure."
         },
         {
             "id": "III02",
@@ -99,9 +208,21 @@
             "level_name": "Unsafe Supervision",
             "name": "Planned inappropriate operations",
             "definition": "Supervisory planning or assignment decisions that create unsafe operational conditions.",
-            "keywords": ["unsafe scheduling", "dispatch planning", "work assignment", "maintenance planning"],
+            "keywords": [
+                "unsafe scheduling",
+                "dispatch planning",
+                "work assignment",
+                "maintenance planning"
+            ],
             "evidence_required": "Operational schedules, assignments or planning records.",
-            "question": "Did supervisory planning create an inappropriate or unsafe operation?"
+            "question": "Did supervisory planning create an inappropriate or unsafe operation?",
+            "examples": {
+                "Road": "A supervisor prepares an inappropriate driver duty schedule.",
+                "Railway": "A railway supervisor schedules maintenance without adequate operational protection.",
+                "Level Crossing": "A supervisor assigns crossing duties without considering simultaneous operational demands."
+            },
+            "inclusion_criteria": "Evidence that supervisory planning or assignment decisions created unsafe conditions.",
+            "exclusion_criteria": "Unexpected operational demands without evidence of inappropriate planning."
         },
         {
             "id": "III03",
@@ -109,9 +230,21 @@
             "level_name": "Unsafe Supervision",
             "name": "Failure to correct known problems",
             "definition": "Failure by responsible supervisors to address a previously identified safety problem.",
-            "keywords": ["known defect", "ignored warning", "unresolved complaint", "previously reported problem"],
+            "keywords": [
+                "known defect",
+                "ignored warning",
+                "unresolved complaint",
+                "previously reported problem"
+            ],
             "evidence_required": "Evidence that a problem was known before the accident and remained inadequately addressed.",
-            "question": "Was a known safety problem left uncorrected?"
+            "question": "Was a known safety problem left uncorrected?",
+            "examples": {
+                "Road": "A supervisor fails to address a previously reported bus brake defect.",
+                "Railway": "A supervisor fails to correct a previously documented track defect.",
+                "Level Crossing": "A previously reported crossing gate malfunction remains uncorrected despite supervisory awareness."
+            },
+            "inclusion_criteria": "Evidence of prior supervisory awareness and failure to take appropriate corrective action.",
+            "exclusion_criteria": "A newly discovered defect without evidence of prior supervisory awareness."
         },
         {
             "id": "III04",
@@ -119,9 +252,20 @@
             "level_name": "Unsafe Supervision",
             "name": "Supervisory violations",
             "definition": "Deliberate departure by supervisors from applicable rules or safety requirements.",
-            "keywords": ["unauthorized assignment", "supervisor violation", "illegal authorization"],
+            "keywords": [
+                "unauthorized assignment",
+                "supervisor violation",
+                "illegal authorization"
+            ],
             "evidence_required": "Evidence of an applicable rule and deliberate supervisory departure.",
-            "question": "Did a supervisor knowingly violate an applicable safety requirement?"
+            "question": "Did a supervisor knowingly violate an applicable safety requirement?",
+            "examples": {
+                "Road": "A supervisor knowingly authorizes an unqualified driver to operate a bus.",
+                "Railway": "A supervisor deliberately authorizes operations contrary to applicable safety rules.",
+                "Level Crossing": "A supervisor knowingly authorizes crossing operations that violate mandatory protection procedures."
+            },
+            "inclusion_criteria": "Evidence of a relevant rule and deliberate supervisory noncompliance.",
+            "exclusion_criteria": "An inadvertent supervisory error without evidence of deliberate violation."
         },
         {
             "id": "II01",
@@ -129,9 +273,22 @@
             "level_name": "Preconditions for Unsafe Acts",
             "name": "Adverse mental states",
             "definition": "Temporary mental conditions that may adversely affect operational performance.",
-            "keywords": ["distraction", "mental fatigue", "stress", "inattention", "complacency"],
+            "keywords": [
+                "distraction",
+                "mental fatigue",
+                "stress",
+                "inattention",
+                "complacency"
+            ],
             "evidence_required": "Witness accounts, investigation findings or other evidence of the mental condition.",
-            "question": "Is there evidence of distraction, mental fatigue or another adverse mental state?"
+            "question": "Is there evidence of distraction, mental fatigue or another adverse mental state?",
+            "examples": {
+                "Road": "A driver becomes distracted by a competing task.",
+                "Railway": "A train operator experiences documented mental fatigue.",
+                "Level Crossing": "A crossing attendant becomes inattentive during operating duties."
+            },
+            "inclusion_criteria": "Evidence of a temporary adverse mental condition relevant to performance.",
+            "exclusion_criteria": "Assuming distraction or mental fatigue solely because an accident occurred."
         },
         {
             "id": "II02",
@@ -139,9 +296,22 @@
             "level_name": "Preconditions for Unsafe Acts",
             "name": "Adverse physiological states",
             "definition": "Temporary physiological conditions that may impair operational performance.",
-            "keywords": ["physical fatigue", "illness", "sleepiness", "medical condition", "physical exhaustion"],
+            "keywords": [
+                "physical fatigue",
+                "illness",
+                "sleepiness",
+                "medical condition",
+                "physical exhaustion"
+            ],
             "evidence_required": "Medical, work-rest or observational evidence of physiological impairment.",
-            "question": "Is there evidence of a physiological condition affecting performance?"
+            "question": "Is there evidence of a physiological condition affecting performance?",
+            "examples": {
+                "Road": "A driver experiences documented sleepiness or physical exhaustion.",
+                "Railway": "A railway employee experiences illness that impairs operational performance.",
+                "Level Crossing": "A crossing attendant experiences documented physiological fatigue."
+            },
+            "inclusion_criteria": "Evidence of temporary physiological impairment relevant to performance.",
+            "exclusion_criteria": "Insufficient rest alone without evidence of resulting physiological impairment."
         },
         {
             "id": "II03",
@@ -149,9 +319,21 @@
             "level_name": "Preconditions for Unsafe Acts",
             "name": "Physical and mental limitations",
             "definition": "Mismatch between an individual's physical or cognitive capabilities and operational demands.",
-            "keywords": ["visual limitation", "hearing limitation", "cognitive limitation", "physical capability"],
+            "keywords": [
+                "visual limitation",
+                "hearing limitation",
+                "cognitive limitation",
+                "physical capability"
+            ],
             "evidence_required": "Evidence of capability limitations relative to task requirements.",
-            "question": "Did the operational demands exceed the individual's capabilities?"
+            "question": "Did the operational demands exceed the individual's capabilities?",
+            "examples": {
+                "Road": "A driver's documented visual limitations interfere with required driving tasks.",
+                "Railway": "A railway worker's documented hearing limitations affect a safety-critical task.",
+                "Level Crossing": "A crossing attendant's documented physical limitations affect required duties."
+            },
+            "inclusion_criteria": "Demonstrate a mismatch between individual capabilities and operational demands.",
+            "exclusion_criteria": "Temporary fatigue or illness better classified under adverse physiological states."
         },
         {
             "id": "II04",
@@ -159,9 +341,21 @@
             "level_name": "Preconditions for Unsafe Acts",
             "name": "Personal readiness",
             "definition": "Individual preparation or fitness-for-duty deficiencies before an operation.",
-            "keywords": ["lack of rest", "unprepared", "fitness for duty", "alcohol consumption"],
+            "keywords": [
+                "lack of rest",
+                "unprepared",
+                "fitness for duty",
+                "alcohol consumption"
+            ],
             "evidence_required": "Evidence of preparation, rest or fitness-for-duty deficiencies.",
-            "question": "Was the individual inadequately prepared or fit for the assigned operation?"
+            "question": "Was the individual inadequately prepared or fit for the assigned operation?",
+            "examples": {
+                "Road": "A driver fails to obtain required rest before a duty period.",
+                "Railway": "A railway employee reports for duty without required fitness preparation.",
+                "Level Crossing": "A crossing attendant begins duty without completing required personal preparation."
+            },
+            "inclusion_criteria": "Evidence of inadequate individual preparation or fitness for duty before operations.",
+            "exclusion_criteria": "Organizational staffing deficiencies or impairment without evidence of preparation problems."
         },
         {
             "id": "II05",
@@ -169,9 +363,21 @@
             "level_name": "Preconditions for Unsafe Acts",
             "name": "Team coordination and communication",
             "definition": "Deficiencies in communication, coordination or teamwork among operational personnel.",
-            "keywords": ["communication failure", "miscommunication", "coordination failure", "teamwork"],
+            "keywords": [
+                "communication failure",
+                "miscommunication",
+                "coordination failure",
+                "teamwork"
+            ],
             "evidence_required": "Communication records, witness accounts or operational coordination evidence.",
-            "question": "Did communication or coordination deficiencies affect the operation?"
+            "question": "Did communication or coordination deficiencies affect the operation?",
+            "examples": {
+                "Road": "Vehicle operating personnel fail to communicate a relevant safety warning.",
+                "Railway": "A dispatcher and train crew misunderstand operational instructions.",
+                "Level Crossing": "A crossing attendant receives incomplete information about an approaching train."
+            },
+            "inclusion_criteria": "Evidence of deficient information exchange, coordination or teamwork.",
+            "exclusion_criteria": "An equipment defect without evidence of a communication or coordination problem."
         },
         {
             "id": "II06",
@@ -179,9 +385,21 @@
             "level_name": "Preconditions for Unsafe Acts",
             "name": "Adverse mission conditions",
             "definition": "Operational task demands or circumstances that create unfavorable working conditions.",
-            "keywords": ["time pressure", "heavy workload", "complex task", "emergency operation"],
+            "keywords": [
+                "time pressure",
+                "heavy workload",
+                "complex task",
+                "emergency operation"
+            ],
             "evidence_required": "Evidence of task demands, workload or operational constraints.",
-            "question": "Did unusually demanding operational circumstances affect performance?"
+            "question": "Did unusually demanding operational circumstances affect performance?",
+            "examples": {
+                "Road": "Unusually demanding trip conditions create substantial operational workload.",
+                "Railway": "A railway employee faces competing tasks under severe time pressure.",
+                "Level Crossing": "A crossing attendant must manage unusually demanding simultaneous traffic conditions."
+            },
+            "inclusion_criteria": "Evidence of adverse operational task demands or mission circumstances.",
+            "exclusion_criteria": "Routine workload or inferred time pressure without supporting evidence."
         },
         {
             "id": "II07",
@@ -189,9 +407,23 @@
             "level_name": "Preconditions for Unsafe Acts",
             "name": "Physical environment",
             "definition": "Physical surroundings or environmental conditions relevant to operational performance.",
-            "keywords": ["fog", "rain", "poor visibility", "darkness", "road condition", "obstruction"],
+            "keywords": [
+                "fog",
+                "rain",
+                "poor visibility",
+                "darkness",
+                "road condition",
+                "obstruction"
+            ],
             "evidence_required": "Environmental observations, weather data or documented site conditions.",
-            "question": "Did physical environmental conditions affect the operation?"
+            "question": "Did physical environmental conditions affect the operation?",
+            "examples": {
+                "Road": "Dense fog substantially reduces road visibility.",
+                "Railway": "Heavy rainfall adversely affects visibility during train operations.",
+                "Level Crossing": "Physical obstructions reduce available sight distance at a crossing."
+            },
+            "inclusion_criteria": "Document physical or environmental conditions relevant to human performance.",
+            "exclusion_criteria": "A technological interface problem without an adverse physical environmental condition."
         },
         {
             "id": "II08",
@@ -199,9 +431,21 @@
             "level_name": "Preconditions for Unsafe Acts",
             "name": "Technological environment",
             "definition": "Technology, interface or equipment conditions affecting human operational performance.",
-            "keywords": ["signal visibility", "interface design", "warning system", "equipment interface"],
+            "keywords": [
+                "signal visibility",
+                "interface design",
+                "warning system",
+                "equipment interface"
+            ],
             "evidence_required": "Technical evidence connecting equipment or interface conditions to human performance.",
-            "question": "Did technology or equipment conditions affect human performance?"
+            "question": "Did technology or equipment conditions affect human performance?",
+            "examples": {
+                "Road": "An unclear vehicle warning interface interferes with driver response.",
+                "Railway": "Poorly designed signal presentation affects train operator interpretation.",
+                "Level Crossing": "An ambiguous crossing warning display interferes with road user understanding."
+            },
+            "inclusion_criteria": "Connect a technology, interface or equipment condition to human performance.",
+            "exclusion_criteria": "A purely mechanical defect without evidence of an effect on human performance."
         },
         {
             "id": "I01",
@@ -209,9 +453,21 @@
             "level_name": "Unsafe Acts",
             "name": "Decision errors",
             "definition": "Inappropriate decisions or choices made without necessarily intending to violate a rule.",
-            "keywords": ["wrong decision", "misjudgment", "inappropriate maneuver", "incorrect decision"],
+            "keywords": [
+                "wrong decision",
+                "misjudgment",
+                "inappropriate maneuver",
+                "incorrect decision"
+            ],
             "evidence_required": "Evidence of the decision, available alternatives and operational context.",
-            "question": "Was an inappropriate operational decision made?"
+            "question": "Was an inappropriate operational decision made?",
+            "examples": {
+                "Road": "A driver makes an inappropriate gap acceptance decision.",
+                "Railway": "A train operator chooses an inappropriate response to an abnormal operating condition.",
+                "Level Crossing": "A road user incorrectly decides that sufficient time is available to cross."
+            },
+            "inclusion_criteria": "Evidence of an inappropriate decision given the available information and alternatives.",
+            "exclusion_criteria": "Incorrect execution of an otherwise appropriate intended action."
         },
         {
             "id": "I02",
@@ -219,9 +475,21 @@
             "level_name": "Unsafe Acts",
             "name": "Skill-based errors",
             "definition": "Unintended errors in the execution of familiar or practiced operational actions.",
-            "keywords": ["incorrect operation", "control error", "omitted step", "handling error"],
+            "keywords": [
+                "incorrect operation",
+                "control error",
+                "omitted step",
+                "handling error"
+            ],
             "evidence_required": "Evidence of an intended action and erroneous execution.",
-            "question": "Was an intended operational action performed incorrectly?"
+            "question": "Was an intended operational action performed incorrectly?",
+            "examples": {
+                "Road": "A driver unintentionally operates the wrong vehicle control.",
+                "Railway": "A railway employee unintentionally omits a familiar operating step.",
+                "Level Crossing": "A crossing attendant unintentionally performs an operating step incorrectly."
+            },
+            "inclusion_criteria": "Evidence of an intended action and an unintentional execution error.",
+            "exclusion_criteria": "A deliberate rule violation or an inappropriate decision itself."
         },
         {
             "id": "I03",
@@ -229,9 +497,21 @@
             "level_name": "Unsafe Acts",
             "name": "Perceptual errors",
             "definition": "Errors resulting from inaccurate perception of relevant operational information.",
-            "keywords": ["misperception", "misread signal", "distance misperception", "speed misperception"],
+            "keywords": [
+                "misperception",
+                "misread signal",
+                "distance misperception",
+                "speed misperception"
+            ],
             "evidence_required": "Evidence that relevant information was perceived inaccurately.",
-            "question": "Was operational information perceived or interpreted inaccurately?"
+            "question": "Was operational information perceived or interpreted inaccurately?",
+            "examples": {
+                "Road": "A driver incorrectly perceives the distance of another vehicle.",
+                "Railway": "A train operator misperceives a displayed signal indication.",
+                "Level Crossing": "A road user incorrectly perceives the speed of an approaching train."
+            },
+            "inclusion_criteria": "Evidence that operational information was perceived inaccurately.",
+            "exclusion_criteria": "A poor decision made despite accurate perception of the relevant information."
         },
         {
             "id": "I04",
@@ -239,9 +519,21 @@
             "level_name": "Unsafe Acts",
             "name": "Routine violations",
             "definition": "Deliberate rule departures associated with habitual or normalized unsafe practices.",
-            "keywords": ["habitual speeding", "routine violation", "repeated noncompliance", "normalized violation"],
+            "keywords": [
+                "habitual speeding",
+                "routine violation",
+                "repeated noncompliance",
+                "normalized violation"
+            ],
             "evidence_required": "Evidence of deliberate noncompliance and a habitual or tolerated pattern.",
-            "question": "Was there a deliberate and habitual departure from an applicable rule?"
+            "question": "Was there a deliberate and habitual departure from an applicable rule?",
+            "examples": {
+                "Road": "A driver deliberately exceeds speed limits as part of an established habitual practice.",
+                "Railway": "Railway employees routinely bypass a mandatory operating procedure.",
+                "Level Crossing": "Road users repeatedly and deliberately disregard crossing restrictions."
+            },
+            "inclusion_criteria": "Evidence of deliberate noncompliance and an established habitual or tolerated pattern.",
+            "exclusion_criteria": "A single documented violation without evidence of routine practice."
         },
         {
             "id": "I05",
@@ -249,9 +541,20 @@
             "level_name": "Unsafe Acts",
             "name": "Exceptional violations",
             "definition": "Deliberate rule departures that are unusual rather than habitual or normalized.",
-            "keywords": ["exceptional violation", "unusual noncompliance", "deliberate rule breaking"],
+            "keywords": [
+                "exceptional violation",
+                "unusual noncompliance",
+                "deliberate rule breaking"
+            ],
             "evidence_required": "Evidence of deliberate noncompliance and its exceptional nature.",
-            "question": "Was there an unusual and deliberate departure from an applicable rule?"
+            "question": "Was there an unusual and deliberate departure from an applicable rule?",
+            "examples": {
+                "Road": "A normally compliant driver makes an unusual deliberate departure from a traffic rule.",
+                "Railway": "A railway employee deliberately departs from an operating rule in an unusual situation.",
+                "Level Crossing": "A road user knowingly disregards a crossing restriction in an exceptional situation."
+            },
+            "inclusion_criteria": "Evidence of deliberate noncompliance and its exceptional rather than habitual nature.",
+            "exclusion_criteria": "Habitual violations or cases where intentionality and violation patterns remain unknown."
         }
     ],
     "references": [

@@ -6,6 +6,7 @@ from extraction import show_extraction
 from linkage import show_linkage
 from consolidation import show_consolidation
 from database import show_database
+from hfacs_manual import show_hfacs_manual
 
 
 # Application configuration
@@ -268,6 +269,7 @@ def show_workspace():
                 "AI Extraction",
                 "Record Linkage",
                 "Accident Database",
+                "HFACS Reference Manual",
                 "HFACS Assessment",
                 "Factor Network",
                 "Analytics",
@@ -314,6 +316,13 @@ def show_workspace():
             st.session_state.api_key,
             retrieve_all
         )
+
+    elif page == "HFACS Reference Manual":
+
+        show_hfacs_manual(
+            st.session_state.api_key
+        )
+
     else:
 
         st.header(page)
