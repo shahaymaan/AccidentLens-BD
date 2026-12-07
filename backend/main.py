@@ -32,6 +32,7 @@ from backend.model_service import predict_linkage
 from backend.feature_service import generate_linkage_features
 from backend.discovery_service import discover_accident_reports
 from backend.database import initialize_database
+from backend.hfacs_router import router as hfacs_router
 
 from backend.registration_service import (
     register_accident,
@@ -87,7 +88,8 @@ app = FastAPI(
     lifespan=lifespan,
     dependencies=[Depends(require_api_key)]
 )
-
+# Register HFACS API endpoints
+app.include_router(hfacs_router)
 
 # Record API activity and processing time
 @app.middleware("http")
