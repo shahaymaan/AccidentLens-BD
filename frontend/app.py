@@ -8,6 +8,7 @@ from consolidation import show_consolidation
 from database import show_database
 from hfacs_manual import show_hfacs_manual
 from hfacs_assessment import show_hfacs_assessment
+from hfacs_expert import show_hfacs_expert
 
 
 # Application configuration
@@ -272,6 +273,7 @@ def show_workspace():
                 "Accident Database",
                 "HFACS Reference Manual",
                 "HFACS Assessment",
+                "Collaborative Expert Assessment",
                 "Factor Network",
                 "Analytics",
                 "Export Data"
@@ -327,6 +329,13 @@ def show_workspace():
     elif page == "HFACS Assessment":
 
         show_hfacs_assessment(
+            st.session_state.api_key,
+            retrieve_all
+        )
+
+    elif page == "Collaborative Expert Assessment":
+
+        show_hfacs_expert(
             st.session_state.api_key,
             retrieve_all
         )
