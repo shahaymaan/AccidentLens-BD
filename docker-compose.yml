@@ -11,6 +11,7 @@ services:
     environment:
       ACCIDENTLENS_API_KEY: "${ACCIDENTLENS_API_KEY:?Set the AccidentLens API key}"
       ACCIDENTLENS_DB_PATH: /app/data/runtime/accidentlens.db
+      ACCIDENTLENS_MODEL_PATH: /app/backend/model_artifacts/linkage_model.joblib
 
     ports:
       - "127.0.0.1:${ACCIDENTLENS_BACKEND_PORT:-8000}:8000"
@@ -18,7 +19,6 @@ services:
     volumes:
       - backend_data:/app/data/runtime
       - backend_logs:/app/logs
-      - ./data/raw/model_artifacts:/app/data/raw/model_artifacts:ro
 
     healthcheck:
       test:

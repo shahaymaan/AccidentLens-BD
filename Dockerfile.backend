@@ -20,6 +20,8 @@ RUN python -m pip check
 COPY backend/ /app/backend/
 COPY scripts/ /app/scripts/
 
+ENV ACCIDENTLENS_MODEL_PATH=/app/backend/model_artifacts/linkage_model.joblib
+
 EXPOSE 8000
 
 CMD ["python", "-m", "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
