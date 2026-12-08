@@ -10,6 +10,7 @@ from hfacs_manual import show_hfacs_manual
 from hfacs_assessment import show_hfacs_assessment
 from hfacs_workspace import show_collaborative_workspace
 from hfacs_network import show_factor_network
+from accident_analytics import show_accident_analytics
 
 
 
@@ -345,6 +346,13 @@ def show_workspace():
     elif page == "Factor Network":
 
         show_factor_network(
+            st.session_state.api_key,
+            retrieve_all
+        )
+
+    elif page == "Analytics":
+
+        show_accident_analytics(
             st.session_state.api_key,
             retrieve_all
         )
