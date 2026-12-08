@@ -8,7 +8,8 @@ from consolidation import show_consolidation
 from database import show_database
 from hfacs_manual import show_hfacs_manual
 from hfacs_assessment import show_hfacs_assessment
-from hfacs_expert import show_hfacs_expert
+from hfacs_workspace import show_collaborative_workspace
+
 
 
 # Application configuration
@@ -335,7 +336,7 @@ def show_workspace():
 
     elif page == "Collaborative Expert Assessment":
 
-        show_hfacs_expert(
+        show_collaborative_workspace(
             st.session_state.api_key,
             retrieve_all
         )
