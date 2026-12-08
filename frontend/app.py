@@ -9,6 +9,7 @@ from database import show_database
 from hfacs_manual import show_hfacs_manual
 from hfacs_assessment import show_hfacs_assessment
 from hfacs_workspace import show_collaborative_workspace
+from hfacs_network import show_factor_network
 
 
 
@@ -337,6 +338,13 @@ def show_workspace():
     elif page == "Collaborative Expert Assessment":
 
         show_collaborative_workspace(
+            st.session_state.api_key,
+            retrieve_all
+        )
+
+    elif page == "Factor Network":
+
+        show_factor_network(
             st.session_state.api_key,
             retrieve_all
         )
