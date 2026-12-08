@@ -246,7 +246,178 @@ def initialize_database():
 
             CREATE INDEX IF NOT EXISTS idx_events_date
                 ON accident_events(accident_date);
+            CREATE TABLE IF NOT EXISTS hfacs_reviews (
 
+                review_id TEXT PRIMARY KEY NOT NULL,
+
+                event_id TEXT NOT NULL,
+
+                evaluator_id TEXT NOT NULL
+                    CHECK (length(trim(evaluator_id)) > 0),
+
+                assessment_mode TEXT NOT NULL CHECK (
+                    assessment_mode IN (
+                        'individual',
+                        'independent_expert'
+                    )
+                ),
+
+                collection_method TEXT NOT NULL
+                    DEFAULT 'manual'
+                    CHECK (
+                        collection_method IN (
+                            'manual',
+                            'google_forms'
+                        )
+                    ),
+
+                taxonomy_version TEXT NOT NULL,
+
+                professional_role TEXT,
+
+                expertise TEXT,
+
+                years_experience INTEGER CHECK (
+                    years_experience IS NULL OR (
+                        typeof(years_experience) = 'integer'
+                        AND years_experience >= 0
+                    )
+                ),
+
+                transport_modes TEXT,
+
+                hfacs_experience TEXT,
+
+                consent INTEGER NOT NULL CHECK (
+                    consent IN (0, 1)
+                ),
+
+                additional_observations TEXT,
+
+                created_at TEXT NOT NULL DEFAULT (
+                    strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+                ),
+
+                CHECK (
+                    assessment_mode != 'independent_expert'
+                    OR consent = 1
+                ),
+
+                UNIQUE (
+                    event_id,
+                    evaluator_id,
+                    assessment_mode
+                ),
+
+                FOREIGN KEY (event_id)
+                    REFERENCES accident_events(event_id)
+            );
+
+
+            CREATE TABLE IF NOT EXISTS hfacs_assessments (
+
+                review_id TEXT NOT NULL,
+
+                factor_id TEXT NOT NULL,
+
+                evidence_status TEXT NOT NULL CHECK (
+                    evidence_status IN (
+                        'supported',
+                        'hypothesis',
+                        'reported_unverified',
+                        'contradicted',
+                        'assessed_absent',
+                        'insufficient_information',
+                        'not_applicable'
+                    )
+                ),
+
+                confidence TEXT NOT NULL CHECK (
+                    confidence IN (
+                        'low',
+                        'medium',
+                        'high'
+                    )
+                ),
+
+                reasoning TEXT NOT NULL
+                    CHECK (length(trim(reasoning)) > 0),
+
+                evidence_reference TEXT,
+
+                PRIMARY KEY (
+                    review_id,
+                    factor_id
+                ),
+
+                FOREIGN KEY (review_id)
+                    REFERENCES hfacs_reviews(review_id)
+            );
+
+
+            CREATE TABLE IF NOT EXISTS hfacs_relationships (
+
+                review_id TEXT NOT NULL,
+
+                source_factor_id TEXT NOT NULL,
+
+                target_factor_id TEXT NOT NULL,
+
+                confidence TEXT NOT NULL CHECK (
+                    confidence IN (
+                        'low',
+                        'medium',
+                        'high'
+                    )
+                ),
+
+                reasoning TEXT NOT NULL
+                    CHECK (length(trim(reasoning)) > 0),
+
+                CHECK (
+                    source_factor_id != target_factor_id
+                ),
+
+                PRIMARY KEY (
+                    review_id,
+                    source_factor_id,
+                    target_factor_id
+                ),
+
+                FOREIGN KEY (
+                    review_id,
+                    source_factor_id
+                )
+                    REFERENCES hfacs_assessments(
+                        review_id,
+                        factor_id
+                    ),
+
+                FOREIGN KEY (
+                    review_id,
+                    target_factor_id
+                )
+                    REFERENCES hfacs_assessments(
+                        review_id,
+                        factor_id
+                    )
+            );
+
+
+            CREATE INDEX IF NOT EXISTS idx_hfacs_reviews_event
+                ON hfacs_reviews(event_id);
+
+
+            CREATE INDEX IF NOT EXISTS idx_hfacs_reviews_evaluator
+                ON hfacs_reviews(evaluator_id);
+
+
+            CREATE INDEX IF NOT EXISTS idx_hfacs_assessments_factor
+                ON hfacs_assessments(factor_id);
+
+
+            CREATE INDEX IF NOT EXISTS idx_hfacs_assessments_status
+                ON hfacs_assessments(evidence_status);
      
         """)
 
