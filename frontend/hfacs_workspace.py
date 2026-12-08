@@ -6,6 +6,7 @@ from api_client import api_request, APIError
 from consolidation import event_label
 from database import format_casualty
 from hfacs_expert import show_hfacs_expert
+from hfacs_matrix import show_assessment_matrix
 
 from hfacs_assessment import (
     show_factor_assessment,
@@ -287,7 +288,13 @@ def show_native_workspace(api_key, retrieve_all):
         progress,
         text=f"Assessment completion: {progress:.1%}"
     )
+    with st.expander("View my assessment matrix"):
 
+        show_assessment_matrix(
+            events,
+            completed,
+            taxonomy
+        )
     receipt_key = f"native_expert_receipt_{evaluator_id}"
 
     if receipt_key in st.session_state:
