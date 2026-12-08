@@ -11,6 +11,7 @@ from hfacs_assessment import show_hfacs_assessment
 from hfacs_workspace import show_collaborative_workspace
 from hfacs_network import show_factor_network
 from accident_analytics import show_accident_analytics
+from research_export import show_research_export
 
 
 
@@ -353,6 +354,13 @@ def show_workspace():
     elif page == "Analytics":
 
         show_accident_analytics(
+            st.session_state.api_key,
+            retrieve_all
+        )
+
+    elif page == "Export Data":
+
+        show_research_export(
             st.session_state.api_key,
             retrieve_all
         )
