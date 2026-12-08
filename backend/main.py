@@ -206,11 +206,72 @@ def accident_extraction(request: ExtractionRequest):
 
         error_code = getattr(error, "code", None)
 
-        # Log error metadata without exposing credentials
+        # Classify the upstream error without logging its raw message
+        error_text = str(error).lower()
+
+        diagnostic_patterns = {
+            "INVALID_API_KEY": [
+                "api_key_invalid",
+                "api key not valid",
+                "invalid api key",
+                "api key expired"
+            ],
+            "LOCATION_RESTRICTION": [
+                "user location is not supported",
+                "unsupported location",
+                "not available in your country",
+                "not supported in your country"
+            ],
+            "API_KEY_RESTRICTION": [
+                "api_key_service_blocked",
+                "api_key_ip_address_blocked",
+                "api_key_http_referrer_blocked"
+            ],
+            "BILLING_OR_FREE_TIER": [
+                "billing",
+                "free tier",
+                "payment required"
+            ],
+            "QUOTA_EXCEEDED": [
+                "resource_exhausted",
+                "quota exceeded"
+            ],
+            "MODEL_UNAVAILABLE": [
+                "model not found",
+                "model is not supported",
+                "model is not available"
+            ],
+            "SCHEMA_ERROR": [
+                "response_json_schema",
+                "response schema",
+                "response_schema"
+            ],
+            "FAILED_PRECONDITION": [
+                "failed_precondition"
+            ],
+            "INVALID_REQUEST": [
+                "invalid_argument",
+                "invalid argument"
+            ],
+            "PERMISSION_DENIED": [
+                "permission_denied"
+            ]
+        }
+
+        diagnostic_reason = "UNCLASSIFIED"
+
+        for reason, patterns in diagnostic_patterns.items():
+
+            if any(pattern in error_text for pattern in patterns):
+
+                diagnostic_reason = reason
+                break
+
         logger.warning(
-            "Extraction failed: %s, code: %s",
+            "Extraction failed: %s, code: %s, reason: %s",
             type(error).__name__,
-            error_code
+            error_code,
+            diagnostic_reason
         )
 
         if error_code in (429, 503, 504):
