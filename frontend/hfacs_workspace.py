@@ -7,6 +7,7 @@ from consolidation import event_label
 from database import format_casualty
 from hfacs_expert import show_hfacs_expert
 from hfacs_matrix import show_assessment_matrix
+from hfacs_agreement import show_expert_agreement
 
 from hfacs_assessment import (
     show_factor_assessment,
@@ -551,7 +552,8 @@ def show_collaborative_workspace(api_key, retrieve_all):
         "Collaborative assessment workspace",
         [
             "Expert Workspace",
-            "Google Forms - Share and Import"
+            "Google Forms - Share and Import",
+            "Agreement Analysis"
         ],
         horizontal=True,
         key="collaborative_workspace_view"
@@ -564,9 +566,16 @@ def show_collaborative_workspace(api_key, retrieve_all):
             retrieve_all
         )
 
-    else:
+    elif view == "Google Forms - Share and Import":
 
         show_hfacs_expert(
+            api_key,
+            retrieve_all
+        )
+
+    else:
+
+        show_expert_agreement(
             api_key,
             retrieve_all
         )
