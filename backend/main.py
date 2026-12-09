@@ -31,6 +31,11 @@ from backend.schemas import (
 from backend.model_service import predict_linkage
 from backend.feature_service import generate_linkage_features
 from backend.discovery_service import discover_accident_reports
+from backend.web_discovery_service import (
+    WebDiscoveryRequest,
+    WebDiscoveryError,
+    search_web_reports
+)
 from backend.database import initialize_database
 from backend.hfacs_router import router as hfacs_router
 
@@ -367,7 +372,35 @@ def search_accident_reports():
             status_code=500,
             detail="Accident news discovery failed."
         )
+# Targeted web discovery of candidate accident reports
+@app.post(
+    "/discovery/web-search",
+    tags=["Accident Discovery"]
+)
+def targeted_web_search(request: WebDiscoveryRequest):
 
+    try:
+
+        return search_web_reports(request)
+
+    except WebDiscoveryError as error:
+
+        raise HTTPException(
+            status_code=503,
+            detail=str(error)
+        ) from None
+
+    except Exception as error:
+
+        logger.error(
+            "Targeted news discovery failed: %s",
+            type(error).__name__
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Targeted news discovery failed."
+        ) from None
 # Register a source report and accident mention
 @app.post(
     "/reports/register",
