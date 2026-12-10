@@ -6,6 +6,14 @@ import streamlit as st
 from api_client import api_request, APIError
 from review import show_review
 
+from discovery import (
+    queued_articles,
+    render_article_queue,
+    load_queued_article,
+    complete_queued_article,
+    reset_manual_form
+)
+
 
 def validate_report_input(
     source,
@@ -89,48 +97,59 @@ def show_extraction(api_key):
 
     if draft is not None:
 
+        if draft.get("registration") is not None:
+
+            complete_queued_article(
+                draft.get("queue_url")
+            )
+
         show_extraction_draft(api_key, draft)
 
         return
 
-    candidate = st.session_state.get(
-        "discovery_candidate"
-    )
+    render_article_queue(allow_load=True)
 
-    input_options = ["Manual report"]
+    st.divider()
 
-    if candidate is not None:
-        input_options.insert(0, "Discovered report")
-
-    input_mode = st.radio(
+    st.radio(
         "Report input method",
-        input_options,
+        ["Manual report"],
         horizontal=True
     )
 
-    selected_report = {}
+    selected_report = st.session_state.get(
+        "active_analysis_article"
+    ) or {}
 
-    if input_mode == "Discovered report":
+    if selected_report:
 
-        selected_report = candidate
-
-        st.subheader("Selected news article")
+        st.subheader("Selected queued article")
 
         st.text(
             selected_report.get("title", "")
         )
 
-        st.text(
-            selected_report.get("source_url", "")
+        st.link_button(
+            "Open original article",
+            selected_report["source_url"]
         )
 
-        st.caption(
-            "Original publication information: "
-            + str(
-                selected_report.get("published_raw")
-                or "Unknown"
-            )
+        st.warning(
+            "Review the original publication and verify "
+            "its date. The prefilled search excerpt may "
+            "be incomplete. Replace or supplement it with "
+            "article text you are authorized to process."
         )
+
+        if st.button("Return article to queue and clear input edits"):
+
+            st.session_state.pop(
+                "active_analysis_article", None
+            )
+
+            reset_manual_form()
+
+            st.rerun()
 
     default_source = selected_report.get(
         "source", ""
@@ -152,13 +171,57 @@ def show_extraction(api_key):
         else 0
     )
 
-    form_id = (
-        f"extraction_form_{input_mode}_{default_url}"
+    form_revision = st.session_state.get(
+        "extraction_form_revision", 0
     )
 
-    with st.form(form_id):
+    form_id = (
+        f"extraction_form_{form_revision}_{default_url}"
+    )
+
+
+    saved = st.session_state.get(
+        "manual_report_input", {}
+    )
+
+    def remember_input(field, widget_key):
+
+        st.session_state.setdefault(
+            "manual_report_input", {}
+        )[field] = st.session_state[widget_key]
+
+    def field_options(field):
+
+        widget_key = f"{form_id}_{field}"
+
+        return {
+            "key": widget_key,
+            "on_change": remember_input,
+            "args": (field, widget_key)
+        }
+
+    if saved and not selected_report:
+
+        st.info(
+            "Saved manual inputs are protected. "
+            "Clear them before loading a queued article."
+        )
+
+        if st.button("Clear saved manual inputs"):
+
+            reset_manual_form()
+
+            st.rerun()
+
+    with st.container(border=True):
 
         st.subheader("Source report information")
+
+        st.caption(
+            "Edited inputs are retained in the current "
+            "session. Reloading or disconnecting may "
+            "still cause information loss."
+        )
 
         col1, col2 = st.columns(2)
 
@@ -166,53 +229,82 @@ def show_extraction(api_key):
 
             source = st.text_input(
                 "News source",
-                value=default_source,
-                max_chars=200
+                value=saved.get("source", default_source),
+                max_chars=200,
+                **field_options("source")
             )
 
         with col2:
 
+            saved_language = saved.get(
+                "language", default_language
+            )
+
             language = st.selectbox(
                 "Article language",
                 languages,
-                index=language_index,
+                index=(
+                    languages.index(saved_language)
+                    if saved_language in languages
+                    else language_index
+                ),
                 format_func=lambda value: (
                     "Bengali" if value == "bn"
                     else "English"
-                )
+                ),
+                **field_options("language")
             )
 
         source_url = st.text_input(
             "Original article URL",
-            value=default_url
+            value=saved.get("source_url", default_url),
+            **field_options("source_url")
         )
 
         publication_date = st.text_input(
             "Publication date",
+            value=saved.get(
+                "publication_date",
+                selected_report.get("publication_date") or ""
+            ),
             placeholder="YYYY-MM-DD",
-            help="Leave blank if the date is unknown."
+            help=(
+                "Verify the original publication date. "
+                "Leave blank if it remains unknown."
+            ),
+            **field_options("publication_date")
         )
 
         article_text = st.text_area(
             "Article text",
+            value=saved.get(
+                "article_text",
+                selected_report.get("preview") or ""
+            ),
             height=300,
             max_chars=20000,
             placeholder=(
                 "Paste the relevant Bengali or "
                 "English article text here."
-            )
+            ),
+            **field_options("article_text")
         )
 
         confirmed = st.checkbox(
-            "I have reviewed the source and confirm "
-            "that it describes a road, railway or "
-            "railway level-crossing accident."
+            "I have reviewed the original source, checked "
+            "the publication date where available, and "
+            "confirmed that the provided text adequately "
+            "describes an in-scope transportation accident.",
+            value=saved.get("confirmed", False),
+            **field_options("confirmed")
         )
 
-        submitted = st.form_submit_button(
+        submitted = st.button(
             "Extract accident information",
-            type="primary"
+            type="primary",
+            key=f"{form_id}_submit"
         )
+
 
     if submitted:
 
@@ -240,6 +332,7 @@ def show_extraction(api_key):
                 )
 
             st.session_state["extraction_draft"] = {
+                "queue_url": selected_report.get("source_url"),
                 "source": source.strip(),
                 "language": language,
                 "source_url": source_url.strip(),
@@ -302,11 +395,30 @@ def show_extraction_draft(api_key, draft):
 
     show_review(api_key, draft)
 
-    button_label = (
-        "Start another report"
-        if draft.get("registration") is not None
-        else "Discard extraction draft"
-    )
+    registered = draft.get("registration") is not None
+
+    remaining = queued_articles()
+
+    if registered:
+
+        button_label = (
+            "Load next queued article"
+            if remaining
+            else "Start another report"
+        )
+
+        st.caption(
+            f"Remaining queued articles: {len(remaining)}"
+        )
+
+    else:
+
+        button_label = "Discard extraction draft"
+
+        st.caption(
+            "Discarding a draft does not remove its article "
+            "from the queue, but unsaved edits may be lost."
+        )
 
     if st.button(
         button_label,
@@ -316,5 +428,11 @@ def show_extraction_draft(api_key, draft):
         st.session_state.pop(
             "extraction_draft", None
         )
+
+        reset_manual_form()
+
+        if registered and remaining:
+
+            load_queued_article(remaining[0])
 
         st.rerun()

@@ -281,7 +281,17 @@ def show_workspace():
                 "Factor Network",
                 "Analytics",
                 "Export Data"
-            ]
+            ],
+            key="workspace_page"
+        )
+
+        st.caption(
+            "Queued articles: "
+            + str(len(
+                st.session_state.get(
+                    "article_analysis_queue", []
+                )
+            ))
         )
 
         st.divider()
