@@ -1,0 +1,299 @@
+{
+  "timestamp_utc": "2026-12-13T14:04:12.543995+00:00",
+  "endpoint": "http://127.0.0.1:8001/demo/case?case=same",
+  "requested_seconds_per_case": 10,
+  "host": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "physical_cores": 14,
+    "logical_processors": 20,
+    "ram_bytes": 16873545728
+  },
+  "docker_engine": {
+    "cpus": 20,
+    "ram_bytes": 8171200512,
+    "version": "29.7.2"
+  },
+  "baseline_after_warmup": [
+    {
+      "container": "accidentlens-integration-backend-1",
+      "cpu_percent": 0.18,
+      "memory_mib": 162.1,
+      "memory_display": "162.1MiB / 7.61GiB"
+    },
+    {
+      "container": "accidentlens-integration-frontend-1",
+      "cpu_percent": 0.68,
+      "memory_mib": 145.3,
+      "memory_display": "145.3MiB / 7.61GiB"
+    }
+  ],
+  "results": [
+    {
+      "clients": 1,
+      "seconds": 10.00087469999562,
+      "requests": 1145,
+      "success": 1145,
+      "failures": 0,
+      "error_percent": 0.0,
+      "success_rps": 114.48998556101313,
+      "mean_ms": 8.720857030333336,
+      "median_ms": 3.2650999928591773,
+      "p95_ms": 28.44520000508055,
+      "max_ms": 42.60929999873042,
+      "resources": {
+        "accidentlens-integration-backend-1": {
+          "samples": 5,
+          "cpu_peak_percent": 26.41,
+          "memory_peak_mib": 162.1
+        },
+        "accidentlens-integration-frontend-1": {
+          "samples": 5,
+          "cpu_peak_percent": 0.41,
+          "memory_peak_mib": 145.3
+        }
+      },
+      "resource_samples": [
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 23.98,
+          "memory_mib": 161.9,
+          "memory_display": "161.9MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.29,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 23.34,
+          "memory_mib": 161.6,
+          "memory_display": "161.6MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.28,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 26.41,
+          "memory_mib": 161.9,
+          "memory_display": "161.9MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.38,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 24.44,
+          "memory_mib": 161.9,
+          "memory_display": "161.9MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.41,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 21.36,
+          "memory_mib": 162.1,
+          "memory_display": "162.1MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.35,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        }
+      ],
+      "sampling_errors": [],
+      "request_error_types": []
+    },
+    {
+      "clients": 5,
+      "seconds": 10.02248650000547,
+      "requests": 4592,
+      "success": 4592,
+      "failures": 0,
+      "error_percent": 0.0,
+      "success_rps": 458.1697366214954,
+      "mean_ms": 10.89772600192695,
+      "median_ms": 6.468200001108926,
+      "p95_ms": 28.531699994346127,
+      "max_ms": 862.1509000076912,
+      "resources": {
+        "accidentlens-integration-backend-1": {
+          "samples": 5,
+          "cpu_peak_percent": 98.54,
+          "memory_peak_mib": 162.8
+        },
+        "accidentlens-integration-frontend-1": {
+          "samples": 5,
+          "cpu_peak_percent": 0.4,
+          "memory_peak_mib": 145.3
+        }
+      },
+      "resource_samples": [
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 98.54,
+          "memory_mib": 162.2,
+          "memory_display": "162.2MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.25,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 93.99,
+          "memory_mib": 162.5,
+          "memory_display": "162.5MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.33,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 86.57,
+          "memory_mib": 162.8,
+          "memory_display": "162.8MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.25,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 78.91,
+          "memory_mib": 162.8,
+          "memory_display": "162.8MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.28,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 75.0,
+          "memory_mib": 162.5,
+          "memory_display": "162.5MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.4,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        }
+      ],
+      "sampling_errors": [],
+      "request_error_types": []
+    },
+    {
+      "clients": 10,
+      "seconds": 10.017726799997035,
+      "requests": 6455,
+      "success": 6455,
+      "failures": 0,
+      "error_percent": 0.0,
+      "success_rps": 644.3577598863956,
+      "mean_ms": 15.498710906272466,
+      "median_ms": 12.719300008029677,
+      "p95_ms": 32.27560000959784,
+      "max_ms": 94.95820000302047,
+      "resources": {
+        "accidentlens-integration-backend-1": {
+          "samples": 5,
+          "cpu_peak_percent": 109.21,
+          "memory_peak_mib": 163.4
+        },
+        "accidentlens-integration-frontend-1": {
+          "samples": 5,
+          "cpu_peak_percent": 0.47,
+          "memory_peak_mib": 145.3
+        }
+      },
+      "resource_samples": [
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 109.21,
+          "memory_mib": 163.0,
+          "memory_display": "163MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.47,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 101.61,
+          "memory_mib": 162.8,
+          "memory_display": "162.8MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.27,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 100.15,
+          "memory_mib": 163.2,
+          "memory_display": "163.2MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.28,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 100.24,
+          "memory_mib": 162.9,
+          "memory_display": "162.9MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.31,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-backend-1",
+          "cpu_percent": 93.28,
+          "memory_mib": 163.4,
+          "memory_display": "163.4MiB / 7.61GiB"
+        },
+        {
+          "container": "accidentlens-integration-frontend-1",
+          "cpu_percent": 0.32,
+          "memory_mib": 145.3,
+          "memory_display": "145.3MiB / 7.61GiB"
+        }
+      ],
+      "sampling_errors": [],
+      "request_error_types": []
+    }
+  ]
+}

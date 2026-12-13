@@ -1,6 +1,7 @@
 import streamlit as st
 
 from api_client import api_request, APIError
+from public_demo import show_public_demo
 from discovery import show_discovery
 from extraction import show_extraction
 from linkage import show_linkage
@@ -46,6 +47,12 @@ def authenticate():
 
     show_header()
 
+    if st.button("Launch public demo", type="primary"):
+        st.session_state["public_demo_active"] = True
+        st.rerun()
+
+    st.caption("No access key is needed for the restricted fictional demonstration.")
+    st.divider()
     st.subheader("Researcher access")
 
     st.info(
@@ -281,7 +288,17 @@ def show_workspace():
                 "Factor Network",
                 "Analytics",
                 "Export Data"
-            ]
+            ],
+            key="workspace_page"
+        )
+
+        st.caption(
+            "Queued articles: "
+            + str(len(
+                st.session_state.get(
+                    "article_analysis_queue", []
+                )
+            ))
         )
 
         st.divider()
@@ -377,7 +394,10 @@ def show_workspace():
 # Main application
 def main():
 
-    if st.session_state.api_key is None:
+    if st.session_state.get("public_demo_active", False):
+        show_public_demo()
+
+    elif st.session_state.api_key is None:
 
         authenticate()
 

@@ -22,6 +22,10 @@ def require_api_key(
     if request.url.path == "/health":
         return
 
+    # Public access is limited to fixed read-only synthetic examples.
+    if request.method == "GET" and request.url.path == "/demo/case":
+        return
+
     expected_key = os.getenv(
         "ACCIDENTLENS_API_KEY"
     )

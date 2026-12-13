@@ -1,0 +1,49 @@
+name: AccidentLens BD CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Validate Python syntax
+        run: |
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          files = [p for root in ('backend', 'frontend', 'scripts') for p in Path(root).rglob('*.py')]
+          for p in files:
+              ast.parse(p.read_text(encoding='utf-8-sig'), filename=str(p))
+          print(f'Validated {len(files)} Python files')
+          PY
+      - name: Configure isolated CI environment
+        run: |
+          test ! -f .env || { echo 'Unexpected .env in checkout'; exit 1; }
+          touch .env
+          key=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')
+          echo "::add-mask::$key"
+          echo "ACCIDENTLENS_API_KEY=$key" >> "$GITHUB_ENV"
+          echo "ACCIDENTLENS_BACKEND_PORT=8000" >> "$GITHUB_ENV"
+          echo "ACCIDENTLENS_FRONTEND_PORT=8501" >> "$GITHUB_ENV"
+      - name: Build Docker images and start services
+        run: |
+          docker compose config --quiet
+          docker compose -p accidentlens-ci up --build -d --wait --wait-timeout 120
+          docker compose -p accidentlens-ci ps
+      - name: Test API, real ML inference and authentication
+        run: python3 scripts/ci_smoke_test.py
+      - name: Diagnostics on failure
+        if: failure()
+        run: docker compose -p accidentlens-ci logs --tail 60
+      - name: Clean up disposable containers and volumes
+        if: always()
+        run: docker compose -p accidentlens-ci down -v
