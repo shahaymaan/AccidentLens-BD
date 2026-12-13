@@ -36,7 +36,7 @@ def wait_ready(path, base):
     while True:
         try:
             return http(path, base=base)
-        except (URLError, TimeoutError, AssertionError):
+        except (URLError, TimeoutError, ConnectionError, AssertionError):
             if time.monotonic() >= deadline:
                 raise
             time.sleep(2)
