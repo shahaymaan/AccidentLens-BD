@@ -1,63 +1,29 @@
+# AI Usage Disclosure — AccidentLens BD
 
-# AI Usage Disclosure
+**Developer:** Shah Aymaan Ibtihal
+**Project:** Ostad AI Engineering Capstone (Module 28), December 2026
 
-## Project
-AccidentLens BD
+## 1. Tools used
 
-## Tools Used
+| Tool | Purpose |
+|---|---|
+| ChatGPT (OpenAI) | Development guidance, discussion of alternative approaches, Python code examples and implementation drafts, debugging, test design and documentation assistance. |
+| Google Gemini (`gemini-3.5-flash-lite`) | Application-integrated extraction of structured accident information from Bengali and English text and report images. |
+| Tavily | Application-integrated retrieval of candidate news reports. |
 
-- ChatGPT (OpenAI): Project planning, technical guidance, programming assistance, debugging, and documentation.
+The supervised record-linkage model and TF-IDF-based HFACS suggestions use scikit-learn. They are application components, rather than coding assistants.
 
-## What I Used AI For
+## 2. How AI assisted my development
 
-### Project Planning
-- Refining the project objectives and scope.
-- Planning the system architecture and development workflow.
-- Identifying potential technologies and public data sources.
-- Reviewing the capstone requirements.
+I used ChatGPT as a technical guide and coding assistant throughout the project. It helped me translate my transportation safety research objectives into software requirements, understand Python implementation approaches, prepare and revise code, investigate errors and organize testing and documentation. Some implementation scripts and code sections, including feature patches and automated tests, were generated with its assistance and integrated into the project. I worked through the development process incrementally rather than treating the generated code as a finished, verified application.
 
-### Development Environment
-- Guidance on Python version selection.
-- Virtual environment creation and configuration.
-- Troubleshooting PowerShell execution policy restrictions.
-- VS Code and Git configuration.
+Gemini and Tavily serve specific functions within AccidentLens BD. Their outputs are not treated as verified accident investigation findings. Researchers must screen the sources, review extracted information and confirm registration and linkage decisions.
 
-### Initial Documentation
-- Assistance in preparing README.md.
-- Assistance in preparing .gitignore.
-- Structuring the AI usage disclosure.
 
-## What I Did Myself
+## 3. My contribution
 
-- Selected the research problem and project objectives.
-- Reviewed and submitted the project proposal.
-- Selected the project working directory.
-- Installed and configured Python 3.12.
-- Created and activated the virtual environment.
-- Configured VS Code.
-- Initialized the Git repository.
-- Created, reviewed, and saved the initial project files.
+I defined the research problem, functional requirements, accident data structure, methodological approach and research workflow based on my background in transportation safety. I made decisions regarding model selection, missing information, human verification, HFACS assessment and application functionality. I also carried out the incremental integration, testing, Git version control, Docker configuration and cloud deployment with technical assistance where necessary.
 
-## How I Checked the Output
+## 4. Verification of AI-assisted work
 
-- Verified Python and pip versions.
-- Verified Docker Engine and Docker Compose availability.
-- Confirmed virtual environment activation.
-- Verified Git initialization using git status.
-- Confirmed that .gitignore excludes local environment files.
-
-## Research Ethics and Data Privacy
-
-Confidential accident investigation records will not be used in this project. Only permitted public data will be considered.
-
-AI-generated results and suggestions will be subject to appropriate testing and human verification.
-
-## Development Log
-
-| Date | AI-assisted activity | Verification |
-|---|---|---|
-| 2026-11-30 | Project planning and proposal preparation | Reviewed and submitted proposal |
-| 2026-12-04 | Environment setup and troubleshooting | Verified terminal outputs |
-| 2026-12-04 | Git initialization and initial documentation | Verified repository status |
-
-This document will be updated throughout project development.
+I checked the application through model evaluation, baseline comparisons, API testing, browser-based testing, Docker integration, authentication checks, automated CI testing and load testing. I also compared extracted information against original accident reports and identified limitations requiring human correction.

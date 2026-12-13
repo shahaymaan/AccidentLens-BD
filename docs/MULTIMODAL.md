@@ -12,4 +12,20 @@ The protected research workspace supports readable PNG/JPEG accident report imag
 
 ## Limits
 
-Public demo users cannot invoke image extraction. Image recognition is not verified for handwriting, accident scene photographs, degraded scans, multiple events, or tables. The application does not independently validate provider accuracy. Only the original report and human review can establish whether the output is supported. Uploads may be lost when navigating or disconnecting. Actual local/cloud verification must be recorded separately; the fixture expectations are not validation results.
+Public demo users can inspect the two recorded image examples and practice correcting the fatality interpretation, but cannot invoke fresh image extraction. Choose **Launch public demo → Multimodal extraction example → Bengali or English**, then **Unknown (not reported)** in the human-verification exercise. The selected observations are not new Gemini outputs. Local Bengali rendering was verified at the public image-demo extension; see [the illustrated walkthrough](WORKFLOW.md#a2-public-multimodal-image-example--no-access-key). Image recognition is not verified for handwriting, accident scene photographs, degraded scans, multiple events, or tables. The application does not independently validate provider accuracy. Only the original report and human review can establish whether the output is supported. Uploads may be lost when navigating or disconnecting. The fixture expectations are distinct from actual review results.
+
+
+## Observed verification — December 13, 2026
+
+| Check | Observation |
+|---|---|
+| Local Bengali fixture | Gemini extraction reached review and source report/mention registration succeeded. Date, time, district, category, vehicle types and two injuries were consistent with the fixture; fatalities remained null in the displayed JSON. |
+| Local API smoke tests | Protected image route rejects unauthorized and invalid-image requests without provider calls. |
+| Cloud English fixture | Gemini extraction reached human review with the expected category, district, vehicles and two injuries. The displayed fatality count was 0 with reported qualifier, but the fixture says fatalities were not reported. Correct both to unknown before registration. The screenshot does not identify the precise origin of the error. Registration of this English example was not demonstrated. |
+| Cloud API | Healthy; `/extraction/image` listed alongside text extraction, discovery and public demo endpoints. |
+
+![Actual Bengali local registration](screenshots/image-bn-registration.webp)
+
+![Actual English cloud review with missing-fatality interpretation requiring correction](screenshots/image-en-cloud-review.webp)
+
+Two controlled examples establish that the feature functions, not its population-level extraction accuracy. No automated inference of causation is supported.

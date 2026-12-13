@@ -13,3 +13,12 @@ Start the Compose integration services with your own private local application k
 ## Inspect results
 
 Open the repository's **Actions** tab, select **AccidentLens BD CI**, and inspect the latest run for the relevant commit. Only a completed green run demonstrates a successful CI execution. Do not describe a pending or failed job as a pass.
+
+
+## Recorded execution evidence
+
+December 13, 2026: initial CI run at `225f299` passed. Runs #2 and #3 failed during the frontend HTTP readiness check with `ConnectionResetError`; Docker builds succeeded. The retry handler was extended to catch `ConnectionError` without skipping any tests. Run #4 at `2b6e6c6` passed in 56 seconds. The integrated local smoke tests also passed, including image authentication and invalid-image rejection. Live Gemini image extraction is verified separately, not called by CI.
+
+![Actual successful integrated GitHub Actions run](screenshots/ci-success.webp)
+
+[GitHub Actions history](https://github.com/shahaymaan/AccidentLens-BD/actions)

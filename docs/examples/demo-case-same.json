@@ -1,0 +1,312 @@
+{
+  "case": "same",
+  "data_origin": "synthetic",
+  "expected": "Same fictional accident",
+  "reports": [
+    {
+      "id": "DEMO-A",
+      "text": "On 1 December 2026 at 09:15, a bus and truck collided at Sample highway junction in Bogura. Two people were injured. The road was reportedly wet. Fatalities were not reported.",
+      "accident": {
+        "accident_date": "2026-12-01",
+        "accident_time": "09:15",
+        "division": null,
+        "district": "Bogura",
+        "upazila": null,
+        "location": "Sample highway junction",
+        "accident_category": "Road",
+        "accident_type": "Collision",
+        "vehicle_types": [
+          "Bus",
+          "Truck"
+        ],
+        "fatalities": null,
+        "fatality_qualifier": null,
+        "injuries": 2,
+        "injury_qualifier": "reported",
+        "reported_factors": [
+          "Wet road surface"
+        ],
+        "evidence_notes": "Fictional example. Cause not established."
+      }
+    },
+    {
+      "id": "DEMO-B",
+      "text": "A truck and bus collided at Sample highway junction in Bogura on 1 December 2026 at about 09:20. Casualty counts were not provided.",
+      "accident": {
+        "accident_date": "2026-12-01",
+        "accident_time": "09:20",
+        "division": null,
+        "district": "Bogura",
+        "upazila": null,
+        "location": "Sample highway junction",
+        "accident_category": "Road",
+        "accident_type": "Collision",
+        "vehicle_types": [
+          "Truck",
+          "Bus"
+        ],
+        "fatalities": null,
+        "fatality_qualifier": null,
+        "injuries": null,
+        "injury_qualifier": null,
+        "reported_factors": [],
+        "evidence_notes": "Fictional example. Cause not established."
+      }
+    }
+  ],
+  "features": {
+    "date_difference_days": 0,
+    "time_difference_minutes": 5.0,
+    "district_match": 1,
+    "upazila_match": null,
+    "category_match": 1,
+    "location_similarity": 1.0,
+    "vehicle_similarity": 1.0,
+    "fatality_difference": null,
+    "injury_difference": null
+  },
+  "linkage": {
+    "model_version": "1.0.0",
+    "matching_score": 0.9999217252984854,
+    "threshold": 0.93,
+    "prediction": 1,
+    "recommendation": "Suggested match",
+    "intercept": -4.835561235972645,
+    "log_odds": 9.455207826285392,
+    "contributions": [
+      {
+        "feature": "location_similarity",
+        "transformed_value": 3.7931942617764327,
+        "coefficient": 1.4390012848199856,
+        "contribution": 5.458411416268083
+      },
+      {
+        "feature": "vehicle_similarity",
+        "transformed_value": 2.081266909408858,
+        "coefficient": 1.4821492195511063,
+        "contribution": 3.0847481254578817
+      },
+      {
+        "feature": "district_match",
+        "transformed_value": 1.7449286860508038,
+        "coefficient": 0.9716282894889128,
+        "contribution": 1.6954220745076785
+      },
+      {
+        "feature": "date_difference_days",
+        "transformed_value": -1.203722649546402,
+        "coefficient": -1.0730275209401239,
+        "contribution": 1.2916275305422533
+      },
+      {
+        "feature": "time_difference_minutes",
+        "transformed_value": -1.3984492576475291,
+        "coefficient": -0.7178846012179496,
+        "contribution": 1.003925187649834
+      },
+      {
+        "feature": "missingindicator_fatality_difference",
+        "transformed_value": 3.992179855667826,
+        "coefficient": 0.15277070786708788,
+        "contribution": 0.6098881424831025
+      },
+      {
+        "feature": "missingindicator_injury_difference",
+        "transformed_value": 1.3722167188182248,
+        "coefficient": 0.40014931209310783,
+        "contribution": 0.5490915760777743
+      },
+      {
+        "feature": "missingindicator_upazila_match",
+        "transformed_value": 0.9817169225097574,
+        "coefficient": 0.5182243456699798,
+        "contribution": 0.5087496098007652
+      },
+      {
+        "feature": "missingindicator_time_difference_minutes",
+        "transformed_value": -1.3286482312670196,
+        "coefficient": -0.2781848727274045,
+        "contribution": 0.36960983911450696
+      },
+      {
+        "feature": "upazila_match",
+        "transformed_value": -0.30453560626611614,
+        "coefficient": 1.0989567905088542,
+        "contribution": -0.3346714724578791
+      },
+      {
+        "feature": "category_match",
+        "transformed_value": 0.3913968438320653,
+        "coefficient": 0.24317072187339084,
+        "contribution": 0.09517625305361013
+      },
+      {
+        "feature": "injury_difference",
+        "transformed_value": -0.37616292202910573,
+        "coefficient": 0.18366284690232218,
+        "contribution": -0.0690871531589618
+      },
+      {
+        "feature": "fatality_difference",
+        "transformed_value": -0.0564908644711738,
+        "coefficient": -0.49349453545032623,
+        "contribution": 0.027877932919389253
+      }
+    ],
+    "requires_human_review": true
+  },
+  "comparison_rejected": null,
+  "taxonomy_version": "1.0.0",
+  "taxonomy": [
+    {
+      "id": "V01",
+      "level": 5,
+      "name": "Regulatory omissions",
+      "evidence_required": "Identify the relevant regulation and demonstrate its inadequacy or omission."
+    },
+    {
+      "id": "V02",
+      "level": 5,
+      "name": "Administrative omissions",
+      "evidence_required": "Evidence of an external authority's responsibility and failure to perform it."
+    },
+    {
+      "id": "IV01",
+      "level": 4,
+      "name": "Human resources",
+      "evidence_required": "Staffing, recruitment or qualification records."
+    },
+    {
+      "id": "IV02",
+      "level": 4,
+      "name": "Financial resources",
+      "evidence_required": "Financial or budgetary evidence connecting resource decisions to safety deficiencies."
+    },
+    {
+      "id": "IV03",
+      "level": 4,
+      "name": "Equipment resources",
+      "evidence_required": "Equipment procurement, allocation or availability records."
+    },
+    {
+      "id": "IV04",
+      "level": 4,
+      "name": "Operational standards",
+      "evidence_required": "Relevant standards and evidence of their inadequacy."
+    },
+    {
+      "id": "IV05",
+      "level": 4,
+      "name": "System policies and procedures",
+      "evidence_required": "Applicable policies or procedures and documented deficiencies."
+    },
+    {
+      "id": "IV06",
+      "level": 4,
+      "name": "Safety culture and programs",
+      "evidence_required": "Evidence of organizational practices, management priorities or safety program deficiencies."
+    },
+    {
+      "id": "III01",
+      "level": 3,
+      "name": "Inadequate supervision",
+      "evidence_required": "Evidence of supervisory responsibility and inadequate performance."
+    },
+    {
+      "id": "III02",
+      "level": 3,
+      "name": "Planned inappropriate operations",
+      "evidence_required": "Operational schedules, assignments or planning records."
+    },
+    {
+      "id": "III03",
+      "level": 3,
+      "name": "Failure to correct known problems",
+      "evidence_required": "Evidence that a problem was known before the accident and remained inadequately addressed."
+    },
+    {
+      "id": "III04",
+      "level": 3,
+      "name": "Supervisory violations",
+      "evidence_required": "Evidence of an applicable rule and deliberate supervisory departure."
+    },
+    {
+      "id": "II01",
+      "level": 2,
+      "name": "Adverse mental states",
+      "evidence_required": "Witness accounts, investigation findings or other evidence of the mental condition."
+    },
+    {
+      "id": "II02",
+      "level": 2,
+      "name": "Adverse physiological states",
+      "evidence_required": "Medical, work-rest or observational evidence of physiological impairment."
+    },
+    {
+      "id": "II03",
+      "level": 2,
+      "name": "Physical and mental limitations",
+      "evidence_required": "Evidence of capability limitations relative to task requirements."
+    },
+    {
+      "id": "II04",
+      "level": 2,
+      "name": "Personal readiness",
+      "evidence_required": "Evidence of preparation, rest or fitness-for-duty deficiencies."
+    },
+    {
+      "id": "II05",
+      "level": 2,
+      "name": "Team coordination and communication",
+      "evidence_required": "Communication records, witness accounts or operational coordination evidence."
+    },
+    {
+      "id": "II06",
+      "level": 2,
+      "name": "Adverse mission conditions",
+      "evidence_required": "Evidence of task demands, workload or operational constraints."
+    },
+    {
+      "id": "II07",
+      "level": 2,
+      "name": "Physical environment",
+      "evidence_required": "Environmental observations, weather data or documented site conditions."
+    },
+    {
+      "id": "II08",
+      "level": 2,
+      "name": "Technological environment",
+      "evidence_required": "Technical evidence connecting equipment or interface conditions to human performance."
+    },
+    {
+      "id": "I01",
+      "level": 1,
+      "name": "Decision errors",
+      "evidence_required": "Evidence of the decision, available alternatives and operational context."
+    },
+    {
+      "id": "I02",
+      "level": 1,
+      "name": "Skill-based errors",
+      "evidence_required": "Evidence of an intended action and erroneous execution."
+    },
+    {
+      "id": "I03",
+      "level": 1,
+      "name": "Perceptual errors",
+      "evidence_required": "Evidence that relevant information was perceived inaccurately."
+    },
+    {
+      "id": "I04",
+      "level": 1,
+      "name": "Routine violations",
+      "evidence_required": "Evidence of deliberate noncompliance and a habitual or tolerated pattern."
+    },
+    {
+      "id": "I05",
+      "level": 1,
+      "name": "Exceptional violations",
+      "evidence_required": "Evidence of deliberate noncompliance and its exceptional nature."
+    }
+  ]
+}
