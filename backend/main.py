@@ -96,6 +96,8 @@ app = FastAPI(
 )
 # Register HFACS API endpoints
 app.include_router(hfacs_router)
+from backend.image_extraction import router as image_extraction_router
+app.include_router(image_extraction_router)
 app.include_router(demo_router)
 
 # Record API activity and processing time
