@@ -1,3 +1,4 @@
+import base64
 from datetime import date
 from urllib.parse import urlsplit
 
@@ -20,7 +21,8 @@ def validate_report_input(
     source_url,
     publication_date,
     article_text,
-    confirmed
+    confirmed,
+    image_supplied=False
 ):
 
     if not source.strip():
@@ -59,7 +61,7 @@ def validate_report_input(
                 "Publication date must use YYYY-MM-DD format."
             ) from None
 
-    if not article_text.strip():
+    if not article_text.strip() and not image_supplied:
         raise ValueError("Enter the article text.")
 
     if len(article_text.strip()) > 20000:
@@ -111,15 +113,23 @@ def show_extraction(api_key):
 
     st.divider()
 
-    st.radio(
-        "Report input method",
-        ["Manual report"],
-        horizontal=True
-    )
-
     selected_report = st.session_state.get(
         "active_analysis_article"
     ) or {}
+
+    modes = ["Manual report"] if selected_report else ["Manual report", "Image report"]
+    revision = st.session_state.get("extraction_form_revision", 0)
+    mode_key = f"report_mode_{revision}_{bool(selected_report)}"
+    previous_mode = st.session_state.get("manual_report_input", {}).get("input_mode")
+
+    def remember_mode():
+        st.session_state.setdefault("manual_report_input", {})["input_mode"] = st.session_state[mode_key]
+
+    mode = st.radio(
+        "Report input method", modes, horizontal=True,
+        index=modes.index(previous_mode) if previous_mode in modes else 0,
+        key=mode_key, on_change=remember_mode
+    )
 
     if selected_report:
 
@@ -276,7 +286,7 @@ def show_extraction(api_key):
         )
 
         article_text = st.text_area(
-            "Article text",
+            "Article text" if mode == "Manual report" else "Optional researcher context (not evidence)",
             value=saved.get(
                 "article_text",
                 selected_report.get("preview") or ""
@@ -290,11 +300,31 @@ def show_extraction(api_key):
             **field_options("article_text")
         )
 
+        uploaded = None
+        if mode == "Image report":
+            st.caption("Upload one readable printed report. Do not upload confidential or unauthorized material. The image is sent to Gemini and is not stored by AccidentLens. Re-upload if you leave this page.")
+            upload_key = f"{form_id}_image"
+            def remember_upload():
+                st.session_state.setdefault("manual_report_input", {})["image_selected"] = bool(st.session_state.get(upload_key))
+            uploaded = st.file_uploader(
+                "Accident report image (PNG/JPG, maximum 5 MiB)",
+                type=["png", "jpg", "jpeg"], key=upload_key,
+                on_change=remember_upload
+            )
+            if uploaded is not None:
+                if uploaded.size > 5 * 1024 * 1024:
+                    st.error("The image exceeds 5 MiB.")
+                else:
+                    try:
+                        st.image(uploaded.getvalue(), caption="Review the original image before extraction.")
+                    except Exception:
+                        st.warning("Preview unavailable. Check that the file is a readable PNG or JPEG.")
         confirmed = st.checkbox(
             "I have reviewed the original source, checked "
             "the publication date where available, and "
-            "confirmed that the provided text adequately "
-            "describes an in-scope transportation accident.",
+            "confirmed that the provided report adequately "
+            "describes one in-scope transportation accident. "
+            "I am authorized to process it with the AI service.",
             value=saved.get("confirmed", False),
             **field_options("confirmed")
         )
@@ -310,26 +340,41 @@ def show_extraction(api_key):
 
         try:
 
+            image_mode = mode == "Image report"
+            if image_mode and uploaded is None:
+                raise ValueError("Upload a readable report image first.")
+            if image_mode and not 0 < uploaded.size <= 5 * 1024 * 1024:
+                raise ValueError("Image must be between 1 byte and 5 MiB.")
             parsed_date = validate_report_input(
                 source,
                 source_url,
                 publication_date,
                 article_text,
-                confirmed
+                confirmed,
+                image_supplied=image_mode
             )
 
             with st.spinner(
                 "Extracting accident information using AI..."
             ):
 
-                result = api_request(
-                    "POST",
-                    "/extraction/extract",
-                    api_key=api_key,
-                    payload={
-                        "article_text": article_text.strip()
-                    }
-                )
+                if image_mode:
+                    raw = uploaded.getvalue()
+                    mime = "image/png" if uploaded.name.lower().endswith(".png") else "image/jpeg"
+                    result = api_request(
+                        "POST", "/extraction/image", api_key=api_key,
+                        payload={
+                            "image_base64": base64.b64encode(raw).decode("ascii"),
+                            "mime_type": mime,
+                            "article_context": article_text.strip(),
+                            "confirmed": True
+                        }
+                    )
+                else:
+                    result = api_request(
+                        "POST", "/extraction/extract", api_key=api_key,
+                        payload={"article_text": article_text.strip()}
+                    )
 
             st.session_state["extraction_draft"] = {
                 "queue_url": selected_report.get("source_url"),
