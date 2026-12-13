@@ -4,6 +4,7 @@ from io import BytesIO
 import streamlit as st
 from openpyxl import Workbook
 from api_client import api_request, APIError
+from demo_image_examples import show_image_examples
 
 CASES = {
     "same": "Road: two reports of the same accident",
@@ -65,6 +66,10 @@ def show_public_demo():
                 del st.session_state[key]
         st.rerun()
     st.sidebar.caption("No research database access or external AI/search quota use.")
+    section = st.radio("Choose a demonstration", ["Record linkage & HFACS", "Multimodal extraction example"], horizontal=True, key="demo_section")
+    if section == "Multimodal extraction example":
+        show_image_examples()
+        return
     case = st.selectbox("Select a fictional scenario", list(CASES), format_func=CASES.get, key="demo_case")
     if st.button("Load example and run ML comparison", type="primary"):
         st.session_state.pop("demo_data", None)
