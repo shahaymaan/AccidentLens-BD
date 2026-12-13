@@ -38,6 +38,7 @@ from backend.web_discovery_service import (
 )
 from backend.database import initialize_database
 from backend.hfacs_router import router as hfacs_router
+from backend.demo_service import router as demo_router
 
 from backend.registration_service import (
     register_accident,
@@ -95,6 +96,7 @@ app = FastAPI(
 )
 # Register HFACS API endpoints
 app.include_router(hfacs_router)
+app.include_router(demo_router)
 
 # Record API activity and processing time
 @app.middleware("http")
